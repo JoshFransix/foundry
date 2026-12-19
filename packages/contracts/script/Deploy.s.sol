@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.30;
+
+import {Script, console} from "forge-std/Script.sol";
+import {Casts} from "../src/Casts.sol";
+
+contract Deploy is Script {
+    function run() external returns (Casts casts) {
+        address owner = vm.envAddress("CASTS_OWNER");
+        uint8 moulds = uint8(vm.envOr("ACTIVE_MOULDS", uint256(2)));
+
+        vm.startBroadcast();
+        casts = new Casts(owner, moulds);
+        vm.stopBroadcast();
+
+        console.log("Casts", address(casts));
+        console.log("block", block.number);
+    }
+}

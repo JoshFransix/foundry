@@ -1,0 +1,12 @@
+node_modules
+dist
+.next
+out
+cache
+broadcast/*/31337
+coverage
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.DS_Store
