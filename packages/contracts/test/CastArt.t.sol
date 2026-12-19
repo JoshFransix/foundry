@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
-import {Test} from "forge-std/Test.sol";
-import {LibString} from "solady/utils/LibString.sol";
-import {Base64} from "solady/utils/Base64.sol";
 import {Casts} from "../src/Casts.sol";
 import {CastArt} from "../src/lib/CastArt.sol";
 import {Glyphs} from "../src/lib/Glyphs.sol";
+import {Test} from "forge-std/Test.sol";
+import {Base64} from "solady/utils/Base64.sol";
+import {LibString} from "solady/utils/LibString.sol";
 
 contract GlyphsHarness {
     function path(bytes1 c) external pure returns (string memory) {
@@ -66,7 +66,9 @@ contract CastArtTest is Test {
     }
 
     function test_SvgCarriesMouldShape() public {
-        assertTrue(LibString.contains(_svg(_mint(alice, CastArt.RING)), 'r="112" fill="none" stroke="url(#b)"'));
+        assertTrue(
+            LibString.contains(_svg(_mint(alice, CastArt.RING)), 'r="112" fill="none" stroke="url(#b)"')
+        );
         assertTrue(LibString.contains(_svg(_mint(alice, CastArt.COIN)), '<circle cx="300" cy="290" r="200"'));
         assertTrue(LibString.contains(_svg(_mint(alice, CastArt.KEY)), '<circle cx="300" cy="140" r="64"/>'));
         assertTrue(LibString.contains(_svg(_mint(alice, CastArt.BUST)), '<ellipse cx="300" cy="160"'));
@@ -75,13 +77,15 @@ contract CastArtTest is Test {
     function test_SvgStampsIdAndShortAddress() public {
         string memory svg = _svg(_mint(alice, CastArt.COIN));
 
-        assertTrue(LibString.startsWith(svg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">'));
+        assertTrue(
+            LibString.startsWith(svg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">')
+        );
         assertTrue(LibString.endsWith(svg, "</svg>"));
         // "#1" at scale 6 is 15 units wide, centred on 300.
-        assertTrue(LibString.contains(svg, 'translate(255 200) scale(6)'));
+        assertTrue(LibString.contains(svg, "translate(255 200) scale(6)"));
         // "0x7a3f...c0de" at scale 2 is 114 units wide.
-        assertTrue(LibString.contains(svg, 'translate(186 300) scale(2)'));
-        assertEq(LibString.countOccurrencesOf(svg, "<path transform="), 2 + 13);
+        assertTrue(LibString.contains(svg, "translate(186 300) scale(2)"));
+        assertEq(LibString.indicesOf(svg, "<path transform=").length, 2 + 13);
         assertTrue(LibString.contains(svg, Glyphs.path("#")));
         assertTrue(LibString.contains(svg, Glyphs.path("x")));
     }

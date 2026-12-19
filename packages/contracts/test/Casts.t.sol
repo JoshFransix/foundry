@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
+import {Casts} from "../src/Casts.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {IERC721Errors} from "@openzeppelin/contracts/interfaces/draft-IERC6093.sol";
 import {Test} from "forge-std/Test.sol";
-import {Casts} from "../src/Casts.sol";
 
 contract RejectsTokens {}
 
@@ -140,7 +140,9 @@ contract CastsTest is Test {
 
     function test_RevertWhen_ReceiverRejectsTokens() public {
         RejectsTokens receiver = new RejectsTokens();
-        vm.expectRevert(abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, address(receiver)));
+        vm.expectRevert(
+            abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, address(receiver))
+        );
         vm.prank(address(receiver));
         casts.mint(COIN);
     }

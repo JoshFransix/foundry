@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.30;
 
+import {CastArt} from "./lib/CastArt.sol";
 import {Ownable, Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import {CastArt} from "./lib/CastArt.sol";
 
 contract Casts is ERC721, Ownable2Step {
     struct Record {
@@ -75,7 +75,9 @@ contract Casts is ERC721, Ownable2Step {
         address owner = _requireOwned(tokenId);
         Record memory r = _records[tokenId];
         return CastArt.tokenURI(
-            CastArt.Piece({tokenId: tokenId, mould: r.mould, caster: r.caster, owner: owner, castAt: r.castAt})
+            CastArt.Piece({
+                tokenId: tokenId, mould: r.mould, caster: r.caster, owner: owner, castAt: r.castAt
+            })
         );
     }
 
