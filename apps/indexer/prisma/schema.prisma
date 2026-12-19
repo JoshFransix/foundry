@@ -38,15 +38,9 @@ model Transfer {
   @@index([tokenId, blockNumber(sort: Desc), logIndex(sort: Desc)])
 }
 
-// Checkpoints written at the end of each ingested range, used to find the fork point on a reorg.
+// One row per ingested range end. The newest row is the cursor; older ones locate the fork point on a reorg.
 model BlockHeader {
   number     BigInt @id
   hash       String @db.Char(66)
   parentHash String @db.Char(66)
-}
-
-model Cursor {
-  chainId     Int    @id
-  blockNumber BigInt
-  blockHash   String @db.Char(66)
 }

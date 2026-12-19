@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.ts'
-export type * from './prismaNamespace.ts'
+export type * from '../models.js'
+export type * from './prismaNamespace.js'
 
 export const Decimal = runtime.Decimal
 
@@ -53,8 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Cast: 'Cast',
   Transfer: 'Transfer',
-  BlockHeader: 'BlockHeader',
-  Cursor: 'Cursor'
+  BlockHeader: 'BlockHeader'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -107,15 +106,6 @@ export const BlockHeaderScalarFieldEnum = {
 } as const
 
 export type BlockHeaderScalarFieldEnum = (typeof BlockHeaderScalarFieldEnum)[keyof typeof BlockHeaderScalarFieldEnum]
-
-
-export const CursorScalarFieldEnum = {
-  chainId: 'chainId',
-  blockNumber: 'blockNumber',
-  blockHash: 'blockHash'
-} as const
-
-export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
 
 
 export const SortOrder = {

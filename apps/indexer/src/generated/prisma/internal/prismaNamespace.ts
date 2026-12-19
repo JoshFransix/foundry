@@ -16,10 +16,10 @@
  */
 
 import * as runtime from "@prisma/client/runtime/client"
-import type * as Prisma from "../models.ts"
-import { type PrismaClient } from "./class.ts"
+import type * as Prisma from "../models.js"
+import { type PrismaClient } from "./class.js"
 
-export type * from '../models.ts'
+export type * from '../models.js'
 
 export type DMMF = typeof runtime.DMMF
 
@@ -399,8 +399,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Cast: 'Cast',
   Transfer: 'Transfer',
-  BlockHeader: 'BlockHeader',
-  Cursor: 'Cursor'
+  BlockHeader: 'BlockHeader'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -416,7 +415,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "cast" | "transfer" | "blockHeader" | "cursor"
+    modelProps: "cast" | "transfer" | "blockHeader"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -642,80 +641,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    Cursor: {
-      payload: Prisma.$CursorPayload<ExtArgs>
-      fields: Prisma.CursorFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.CursorFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.CursorFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>
-        }
-        findFirst: {
-          args: Prisma.CursorFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.CursorFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>
-        }
-        findMany: {
-          args: Prisma.CursorFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>[]
-        }
-        create: {
-          args: Prisma.CursorCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>
-        }
-        createMany: {
-          args: Prisma.CursorCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.CursorCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>[]
-        }
-        delete: {
-          args: Prisma.CursorDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>
-        }
-        update: {
-          args: Prisma.CursorUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>
-        }
-        deleteMany: {
-          args: Prisma.CursorDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.CursorUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.CursorUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>[]
-        }
-        upsert: {
-          args: Prisma.CursorUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursorPayload>
-        }
-        aggregate: {
-          args: Prisma.CursorAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateCursor>
-        }
-        groupBy: {
-          args: Prisma.CursorGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CursorGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.CursorCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.CursorCountAggregateOutputType> | number
-        }
-      }
-    }
   }
 } & {
   other: {
@@ -789,15 +714,6 @@ export const BlockHeaderScalarFieldEnum = {
 } as const
 
 export type BlockHeaderScalarFieldEnum = (typeof BlockHeaderScalarFieldEnum)[keyof typeof BlockHeaderScalarFieldEnum]
-
-
-export const CursorScalarFieldEnum = {
-  chainId: 'chainId',
-  blockNumber: 'blockNumber',
-  blockHash: 'blockHash'
-} as const
-
-export type CursorScalarFieldEnum = (typeof CursorScalarFieldEnum)[keyof typeof CursorScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1045,7 +961,6 @@ export type GlobalOmitConfig = {
   cast?: Prisma.CastOmit
   transfer?: Prisma.TransferOmit
   blockHeader?: Prisma.BlockHeaderOmit
-  cursor?: Prisma.CursorOmit
 }
 
 /* Types for Logging */

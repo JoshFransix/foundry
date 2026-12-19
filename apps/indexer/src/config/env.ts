@@ -6,7 +6,10 @@ const schema = z
     DATABASE_URL: z.url(),
     RPC_URL: z.url(),
     CHAIN_ID: z.coerce.number().int().positive().default(84532),
-    CASTS_ADDRESS: z.string().refine(isAddress, 'not an address').transform((a) => a as Address),
+    CASTS_ADDRESS: z
+      .string()
+      .refine(isAddress, 'not an address')
+      .transform((a) => a as Address),
     START_BLOCK: z.coerce.bigint().nonnegative(),
     CONFIRMATIONS: z.coerce.number().int().min(0).max(512).default(5),
     LOG_RANGE: z.coerce.bigint().positive().default(10n),
@@ -16,7 +19,12 @@ const schema = z
     CORS_ORIGINS: z
       .string()
       .default('')
-      .transform((s) => s.split(',').map((o) => o.trim()).filter(Boolean)),
+      .transform((s) =>
+        s
+          .split(',')
+          .map((o) => o.trim())
+          .filter(Boolean),
+      ),
   })
   .refine((env) => env.CHECKPOINTS > env.CONFIRMATIONS, {
     message: 'CHECKPOINTS must be larger than CONFIRMATIONS',

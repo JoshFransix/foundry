@@ -4,13 +4,7 @@ import tseslint from 'typescript-eslint'
 
 export default tseslint.config(
   {
-    ignores: [
-      '**/node_modules',
-      '**/dist',
-      '**/.next',
-      '**/generated',
-      'packages/contracts/**',
-    ],
+    ignores: ['**/node_modules', '**/dist', '**/.next', '**/generated', 'packages/contracts/**'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
@@ -20,5 +14,10 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/consistent-type-imports': 'error',
     },
+  },
+  {
+    // Nest resolves constructor injection from emitted metadata, so injected classes need value imports.
+    files: ['apps/indexer/**/*.ts'],
+    rules: { '@typescript-eslint/consistent-type-imports': 'off' },
   },
 )

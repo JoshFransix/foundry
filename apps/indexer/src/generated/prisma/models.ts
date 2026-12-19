@@ -8,8 +8,7 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/Cast.ts'
-export type * from './models/Transfer.ts'
-export type * from './models/BlockHeader.ts'
-export type * from './models/Cursor.ts'
-export type * from './commonInputTypes.ts'
+export type * from './models/Cast.js'
+export type * from './models/Transfer.js'
+export type * from './models/BlockHeader.js'
+export type * from './commonInputTypes.js'

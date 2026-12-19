@@ -1,6 +1,11 @@
 {
   "name": "@foundry/indexer",
   "private": true,
+  "files": [
+    "dist",
+    "prisma",
+    "prisma.config.ts"
+  ],
   "scripts": {
     "build": "prisma generate && nest build",
     "start": "node --env-file=.env dist/main.js",
