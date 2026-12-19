@@ -1,0 +1,52 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Cast {
+  tokenId     BigInt     @id
+  mould       Int        @db.SmallInt
+  caster      String     @db.Char(42)
+  owner       String     @db.Char(42)
+  castAt      DateTime
+  blockNumber BigInt
+  blockHash   String     @db.Char(66)
+  txHash      String     @db.Char(66)
+  logIndex    Int
+  transfers   Transfer[]
+
+  @@index([caster])
+  @@index([owner])
+  @@index([blockNumber])
+}
+
+model Transfer {
+  blockNumber BigInt
+  logIndex    Int
+  tokenId     BigInt
+  from        String @db.Char(42)
+  to          String @db.Char(42)
+  txHash      String @db.Char(66)
+  cast        Cast   @relation(fields: [tokenId], references: [tokenId], onDelete: Cascade)
+
+  @@id([blockNumber, logIndex])
+  @@index([tokenId, blockNumber(sort: Desc), logIndex(sort: Desc)])
+}
+
+// Checkpoints written at the end of each ingested range, used to find the fork point on a reorg.
+model BlockHeader {
+  number     BigInt @id
+  hash       String @db.Char(66)
+  parentHash String @db.Char(66)
+}
+
+model Cursor {
+  chainId     Int    @id
+  blockNumber BigInt
+  blockHash   String @db.Char(66)
+}
