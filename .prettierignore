@@ -4,3 +4,4 @@ packages/contracts/out
 packages/contracts/cache
 packages/contracts/broadcast
 **/generated
+apps/web/src/theatre/*.json

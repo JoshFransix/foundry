@@ -11,3 +11,5 @@ coverage
 !.env.example
 .DS_Store
 apps/indexer/src/generated
+.next
+next-env.d.ts
