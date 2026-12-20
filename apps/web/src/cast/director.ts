@@ -2,7 +2,7 @@ import { val } from '@theatre/core'
 import { play as cue } from '@/sound/sound'
 import { castSheets, type CastSheetKey, POUR_RAISED, STAMP_HIT } from '@/theatre/cast'
 import type { CastState } from './machine'
-import { resetRig, rig } from './rig'
+import { resetRig, rig, syncRig } from './rig'
 import { useCastStore } from './store'
 
 const RELEASE_DELAY = 1200
@@ -32,6 +32,8 @@ export function startDirector(): () => void {
     const s = sequence(key)
     s.position = from
     await s.play({ range: [from, to] })
+    // A slow frame can skip a sheet's last values, so commit them before the next sheet takes over.
+    syncRig()
   }
 
   const release = async () => {
@@ -75,6 +77,7 @@ export function startDirector(): () => void {
         const s = sequence('pour')
         rig.current = 'pour'
         await s.play({ range: [0, Math.max(s.position, 0.01)], direction: 'reverse' })
+        syncRig()
       })
       enqueue(id, release)
     } else if (state.status === 'failed' && prev.status === 'pending') {

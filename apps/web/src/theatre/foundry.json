@@ -19,12 +19,7 @@
                     "id": "ZAUga9hi_b",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 2.4
                   },
@@ -32,12 +27,7 @@
                     "id": "HuF4iV_sNq",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.7
                   },
@@ -45,12 +35,7 @@
                     "id": "CHcIVhItX4",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.1
                   },
@@ -58,12 +43,7 @@
                     "id": "bK91ybStv0",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -4.6
                   },
@@ -71,12 +51,7 @@
                     "id": "UT5kzfcsn7",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.9
                   }
@@ -90,12 +65,7 @@
                     "id": "wYeRTeeyJR",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 2.3
                   },
@@ -103,12 +73,7 @@
                     "id": "FnNR6yfRf5",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.55
                   },
@@ -116,12 +81,7 @@
                     "id": "5YyVnbiyRz",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 2.6
                   },
@@ -129,12 +89,7 @@
                     "id": "K1woReF2an",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 2.75
                   },
@@ -142,12 +97,7 @@
                     "id": "2Brm47PjxI",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 2.1
                   }
@@ -161,12 +111,7 @@
                     "id": "wKeZx2svnk",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 4.2
                   },
@@ -174,12 +119,7 @@
                     "id": "lXPu6QHGg-",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.4
                   },
@@ -187,12 +127,7 @@
                     "id": "SIRraFC_NK",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 3.1
                   },
@@ -200,12 +135,7 @@
                     "id": "x4ZISVXjIT",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.2
                   },
@@ -213,12 +143,7 @@
                     "id": "d6JGkgbXGm",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.9
                   }
@@ -232,12 +157,7 @@
                     "id": "n1TWjrfG1u",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.8
                   },
@@ -245,12 +165,7 @@
                     "id": "8KXnHQiykD",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -6
                   },
@@ -258,12 +173,7 @@
                     "id": "T-e7YRr4UB",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -8.8
                   },
@@ -271,12 +181,7 @@
                     "id": "JQdseu47KG",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.8
                   },
@@ -284,12 +189,7 @@
                     "id": "-Gt99zuKrH",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1
                   }
@@ -303,12 +203,7 @@
                     "id": "OXI6Shy9ht",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.25
                   },
@@ -316,12 +211,7 @@
                     "id": "ReErF19vv6",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.5
                   },
@@ -329,12 +219,7 @@
                     "id": "8PxGu-raNp",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.05
                   },
@@ -342,12 +227,7 @@
                     "id": "TbeXlC1ayb",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.2
                   },
@@ -355,12 +235,7 @@
                     "id": "pAqvmH1cmD",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.35
                   }
@@ -374,12 +249,7 @@
                     "id": "_hFwx7of0M",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -4.6
                   },
@@ -387,12 +257,7 @@
                     "id": "PBTF3y3Ed5",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5
                   },
@@ -400,12 +265,7 @@
                     "id": "UBa1XlyNtg",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.2
                   },
@@ -413,12 +273,7 @@
                     "id": "bEm1Eyv2jQ",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.7
                   },
@@ -426,12 +281,7 @@
                     "id": "6HTBA1-VsS",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -7.2
                   }
@@ -445,12 +295,7 @@
                     "id": "pfrGZjnqg8",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 42
                   },
@@ -458,12 +303,7 @@
                     "id": "NPfWtWsu0u",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 40
                   },
@@ -471,12 +311,7 @@
                     "id": "t-cffBgsxB",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 40
                   },
@@ -484,12 +319,7 @@
                     "id": "r-MbxvUXwJ",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 38
                   },
@@ -497,12 +327,7 @@
                     "id": "GYghe7vbD_",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 40
                   }
@@ -529,12 +354,7 @@
                     "id": "7FZESioYwX",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 24
                   },
@@ -542,12 +362,7 @@
                     "id": "Wxkdcs0hqR",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 16
                   },
@@ -555,12 +370,7 @@
                     "id": "-9k4shLAWs",
                     "position": 5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 20
                   },
@@ -568,12 +378,7 @@
                     "id": "UlLmtb214Z",
                     "position": 7.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 20
                   },
@@ -581,12 +386,7 @@
                     "id": "ZX1BSx-RJf",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 24
                   }
@@ -607,12 +407,7 @@
                     "id": "2qTbkJcg6s",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.07
                   },
@@ -620,12 +415,7 @@
                     "id": "z002-n-APK",
                     "position": 2.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.05
                   },
@@ -633,12 +423,7 @@
                     "id": "IQCaV5Tsu8",
                     "position": 10,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.045
                   }
@@ -671,12 +456,7 @@
                     "id": "LuKfmJKzLi",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -3.9
                   },
@@ -684,12 +464,7 @@
                     "id": "1jgIlIIWBm",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -3.3
                   }
@@ -703,12 +478,7 @@
                     "id": "bMP9krTkR3",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 2.1
                   },
@@ -716,12 +486,7 @@
                     "id": "HT8qtbQwjn",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.85
                   }
@@ -735,12 +500,7 @@
                     "id": "vVaowDjPzk",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.3
                   },
@@ -748,12 +508,7 @@
                     "id": "fzs7WULvqb",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.9
                   }
@@ -767,12 +522,7 @@
                     "id": "oUIbGAPZrK",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.9
                   },
@@ -780,12 +530,7 @@
                     "id": "HYlJBI86qT",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.8
                   }
@@ -799,12 +544,7 @@
                     "id": "HDLLINytq-",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.15
                   },
@@ -812,12 +552,7 @@
                     "id": "-q_NyjpWBs",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   }
@@ -831,12 +566,7 @@
                     "id": "mPpeQWU2x2",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -844,12 +574,7 @@
                     "id": "mvUHTZ18C1",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   }
@@ -863,12 +588,7 @@
                     "id": "3uM2Il5shi",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 36
                   },
@@ -876,12 +596,7 @@
                     "id": "iOHc5XpCDN",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 33
                   }
@@ -908,12 +623,7 @@
                     "id": "V-R5-Td06c",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -921,12 +631,7 @@
                     "id": "nxVesYj8-1",
                     "position": 0.8,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.15
                   },
@@ -934,12 +639,7 @@
                     "id": "MqVLgkJE1L",
                     "position": 1.7,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -947,12 +647,7 @@
                     "id": "I2iTPutvfF",
                     "position": 3,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -960,12 +655,7 @@
                     "id": "sahxMABe0f",
                     "position": 3.8,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   }
@@ -986,12 +676,7 @@
                     "id": "zXNMPW8zMz",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -999,12 +684,7 @@
                     "id": "HcMHkUBri7",
                     "position": 1.55,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.6,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.6, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -1012,12 +692,7 @@
                     "id": "4UdxaLhBi3",
                     "position": 1.95,
                     "connectedRight": true,
-                    "handles": [
-                      0.9,
-                      0.4,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.9, 0.4, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -1025,12 +700,7 @@
                     "id": "r4IB3xmIhy",
                     "position": 3,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.6,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.6, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -1038,12 +708,7 @@
                     "id": "rmxTD6SvAi",
                     "position": 3.4,
                     "connectedRight": false,
-                    "handles": [
-                      0.9,
-                      0.4,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.9, 0.4, 0.5, 0],
                     "type": "bezier",
                     "value": 2
                   }
@@ -1064,12 +729,7 @@
                     "id": "K690JxXpaw",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -1077,12 +737,7 @@
                     "id": "sv5nK9h0rH",
                     "position": 1.95,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": 0
                   },
@@ -1090,12 +745,7 @@
                     "id": "YXmPWgYnrn",
                     "position": 3.1,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   }
@@ -1109,12 +759,7 @@
                     "id": "FXe4rxqZJN",
                     "position": 0,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   }
@@ -1148,12 +793,7 @@
                     "id": "LVwjZAPlhh",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -3.3
                   },
@@ -1161,12 +801,7 @@
                     "id": "wdOTjzKYOT",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.55
                   }
@@ -1180,12 +815,7 @@
                     "id": "m2-B-GiP-s",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.85
                   },
@@ -1193,12 +823,7 @@
                     "id": "B91iCc1MRm",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.6
                   }
@@ -1212,12 +837,7 @@
                     "id": "Kt4IM6M52e",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.9
                   },
@@ -1225,12 +845,7 @@
                     "id": "xeLBiWbLIv",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.45
                   }
@@ -1244,12 +859,7 @@
                     "id": "vhgAon5hK8",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.8
                   },
@@ -1257,12 +867,7 @@
                     "id": "qDQEOZtMdl",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.68
                   }
@@ -1276,12 +881,7 @@
                     "id": "ud5wqzeAuX",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   },
@@ -1289,12 +889,7 @@
                     "id": "ZMTC0pEcU4",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.02
                   }
@@ -1308,12 +903,7 @@
                     "id": "dKYOTV48vk",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -1321,12 +911,7 @@
                     "id": "_UbgUCgKDw",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   }
@@ -1340,12 +925,7 @@
                     "id": "Pa4ID_WzSu",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 33
                   },
@@ -1353,12 +933,7 @@
                     "id": "SZgCBk57QM",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 30
                   }
@@ -1385,12 +960,7 @@
                     "id": "NZtwDLnfK5",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": 1
                   },
@@ -1398,12 +968,7 @@
                     "id": "si_NaLftAi",
                     "position": 6,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.45
                   }
@@ -1436,12 +1001,7 @@
                     "id": "iE-3Lp_XcZ",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.55
                   },
@@ -1449,12 +1009,7 @@
                     "id": "esXgI0TGmm",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.2
                   },
@@ -1462,12 +1017,7 @@
                     "id": "qSHAvw-Yrt",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -1475,12 +1025,7 @@
                     "id": "DAwJCTP6F4",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.45
                   }
@@ -1494,12 +1039,7 @@
                     "id": "srEbW5wU6y",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.6
                   },
@@ -1507,12 +1047,7 @@
                     "id": "246_pA2UnV",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.9
                   },
@@ -1520,12 +1055,7 @@
                     "id": "Z4EEtq_oAy",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.55
                   },
@@ -1533,12 +1063,7 @@
                     "id": "ErBNwmLBnC",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.3
                   }
@@ -1552,12 +1077,7 @@
                     "id": "AbgTTGPwBK",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.45
                   },
@@ -1565,12 +1085,7 @@
                     "id": "RUAK97epo4",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -1578,12 +1093,7 @@
                     "id": "lz-Mkx2pJ0",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -3.9
                   },
@@ -1591,12 +1101,7 @@
                     "id": "pAJmuqJUUx",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -4.55
                   }
@@ -1610,12 +1115,7 @@
                     "id": "HyjwLTB22e",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.68
                   },
@@ -1623,12 +1123,7 @@
                     "id": "8mpkRDeKDA",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.6
                   },
@@ -1636,12 +1131,7 @@
                     "id": "0TR6Y1mLNA",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   },
@@ -1649,12 +1139,7 @@
                     "id": "rKnDfqKPF_",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   }
@@ -1668,12 +1153,7 @@
                     "id": "asNhj0JIuh",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.02
                   },
@@ -1681,12 +1161,7 @@
                     "id": "MSXVN7_cjC",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.25
                   },
@@ -1694,12 +1169,7 @@
                     "id": "YX_BzwyxQ0",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.95
                   },
@@ -1707,12 +1177,7 @@
                     "id": "BM6eAdibV-",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.87
                   }
@@ -1726,12 +1191,7 @@
                     "id": "X0YmnOdJdv",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -1739,12 +1199,7 @@
                     "id": "WDGDIFFqf1",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -4
                   },
@@ -1752,12 +1207,7 @@
                     "id": "9I52_DXw1F",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.8
                   },
@@ -1765,12 +1215,7 @@
                     "id": "FVTTX_QF52",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.8
                   }
@@ -1784,12 +1229,7 @@
                     "id": "XbfGspJZ7M",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 30
                   },
@@ -1797,12 +1237,7 @@
                     "id": "CY-TqPy3L8",
                     "position": 1.2,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 36
                   },
@@ -1810,12 +1245,7 @@
                     "id": "jP7jAURxHN",
                     "position": 2.6,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 32
                   },
@@ -1823,12 +1253,7 @@
                     "id": "hQ6Tfvm49L",
                     "position": 5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 26
                   }
@@ -1855,12 +1280,7 @@
                     "id": "pinu6y6lZf",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.65
                   },
@@ -1868,12 +1288,7 @@
                     "id": "WMLjKZT13n",
                     "position": 0.8,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.65
                   },
@@ -1881,12 +1296,7 @@
                     "id": "6uO43FffId",
                     "position": 2.3,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": 1.1
                   },
@@ -1894,12 +1304,7 @@
                     "id": "tIkJTThmBB",
                     "position": 2.7,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   }
@@ -1913,12 +1318,7 @@
                     "id": "1WCb8ufqxD",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.025
                   },
@@ -1926,12 +1326,7 @@
                     "id": "jxcCPRkPA2",
                     "position": 0.8,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.45
                   },
@@ -1939,12 +1334,7 @@
                     "id": "zNyh8PFeld",
                     "position": 2.3,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": 1.25
                   },
@@ -1952,12 +1342,7 @@
                     "id": "WIPYoKeyoR",
                     "position": 2.7,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.845
                   }
@@ -1971,12 +1356,7 @@
                     "id": "tTfWqCRGL-",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -1984,12 +1364,7 @@
                     "id": "Zh4nvFwgy5",
                     "position": 0.8,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -1997,12 +1372,7 @@
                     "id": "_ZTbMRbhwT",
                     "position": 2.3,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": -5.8
                   },
@@ -2010,12 +1380,7 @@
                     "id": "Q0SVUpTUl7",
                     "position": 2.7,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.8
                   }
@@ -2029,12 +1394,7 @@
                     "id": "nJ5ShF8EfP",
                     "position": 0,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   }
@@ -2058,12 +1418,7 @@
                     "id": "yTbYpzzMtM",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -2071,12 +1426,7 @@
                     "id": "W8iXp6aReZ",
                     "position": 2.8,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.6,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.6, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -2084,12 +1434,7 @@
                     "id": "ag-SqTsGZw",
                     "position": 3.1,
                     "connectedRight": true,
-                    "handles": [
-                      0.9,
-                      0.4,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.9, 0.4, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -2097,12 +1442,7 @@
                     "id": "c_eKGFMooa",
                     "position": 3.3,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -2110,12 +1450,7 @@
                     "id": "f8dvfqQum5",
                     "position": 4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   }
@@ -2136,12 +1471,7 @@
                     "id": "8CfWAaXzeS",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -2149,12 +1479,7 @@
                     "id": "xL2wTj-OEV",
                     "position": 3.1,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -2162,12 +1487,7 @@
                     "id": "W9D8-PFbxm",
                     "position": 3.2,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   }
@@ -2188,12 +1508,7 @@
                     "id": "_HNmTF-m8Q",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": 0.45
                   },
@@ -2201,12 +1516,7 @@
                     "id": "oPcTvAjIJB",
                     "position": 2.7,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.12
                   }
@@ -2239,12 +1549,7 @@
                     "id": "xyeNDLiLzH",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.45
                   },
@@ -2252,12 +1557,7 @@
                     "id": "bO0_3YwAv-",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.4
                   },
@@ -2265,12 +1565,7 @@
                     "id": "L6YQ8tzj2z",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.3
                   }
@@ -2284,12 +1579,7 @@
                     "id": "gRB_K2CyMY",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.3
                   },
@@ -2297,12 +1587,7 @@
                     "id": "vGBPdm2-a-",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.75
                   },
@@ -2310,12 +1595,7 @@
                     "id": "78x_zBdRz3",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.7
                   }
@@ -2329,12 +1609,7 @@
                     "id": "Ji0wfFyVsE",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -4.55
                   },
@@ -2342,12 +1617,7 @@
                     "id": "oGedFBcAdR",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -4.3
                   },
@@ -2355,12 +1625,7 @@
                     "id": "PtyZ0wOZi_",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.2
                   }
@@ -2374,12 +1639,7 @@
                     "id": "wcYxxG0nTG",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   },
@@ -2387,12 +1647,7 @@
                     "id": "4OQzAqGykP",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.2
                   },
@@ -2400,12 +1655,7 @@
                     "id": "CVMZ14oP2y",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.6
                   }
@@ -2419,12 +1669,7 @@
                     "id": "vwL7CmgI-0",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.87
                   },
@@ -2432,12 +1677,7 @@
                     "id": "1HHVWIOm7v",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.3
                   },
@@ -2445,12 +1685,7 @@
                     "id": "VVI3I64iyY",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.62
                   }
@@ -2464,12 +1699,7 @@
                     "id": "OfpNuoJmvp",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.8
                   },
@@ -2477,12 +1707,7 @@
                     "id": "aUbCqz5wpe",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -6.6
                   },
@@ -2490,12 +1715,7 @@
                     "id": "5LumMBAcp2",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -7.1
                   }
@@ -2509,12 +1729,7 @@
                     "id": "Ibjpe84Can",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 26
                   },
@@ -2522,12 +1737,7 @@
                     "id": "uGPq4lVaZ0",
                     "position": 1.5,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 34
                   },
@@ -2535,12 +1745,7 @@
                     "id": "cGvkOuco6G",
                     "position": 3.5,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 30
                   }
@@ -2567,12 +1772,7 @@
                     "id": "lhaggaAheS",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   },
@@ -2580,12 +1780,7 @@
                     "id": "d1RafiplzD",
                     "position": 0.7,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   },
@@ -2593,12 +1788,7 @@
                     "id": "zkvb4i_7ap",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.6
                   }
@@ -2612,12 +1802,7 @@
                     "id": "0Ksf2Kf5nn",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.845
                   },
@@ -2625,12 +1810,7 @@
                     "id": "Go3UEihQ4c",
                     "position": 0.7,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.35
                   },
@@ -2638,12 +1818,7 @@
                     "id": "tYZH2WMYwv",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.68
                   }
@@ -2657,12 +1832,7 @@
                     "id": "UsayhfSTQ7",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.8
                   },
@@ -2670,12 +1840,7 @@
                     "id": "g9sXM2E1Pd",
                     "position": 0.7,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -5.9
                   },
@@ -2683,12 +1848,7 @@
                     "id": "NctPMUPIMC",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -7.05
                   }
@@ -2702,12 +1862,7 @@
                     "id": "Rpi7XqcAJJ",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -2715,12 +1870,7 @@
                     "id": "rtidoaHJy5",
                     "position": 0.7,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.2
                   },
@@ -2728,12 +1878,7 @@
                     "id": "A7VLZWFddE",
                     "position": 2.6,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   }
@@ -2769,12 +1914,7 @@
                     "id": "0h89j6CJgS",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -3.3
                   },
@@ -2782,12 +1922,7 @@
                     "id": "lU6ICqJugu",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.4
                   }
@@ -2801,12 +1936,7 @@
                     "id": "4cfN4Irlvm",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.85
                   },
@@ -2814,12 +1944,7 @@
                     "id": "KM7nOp5OGM",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.55
                   }
@@ -2833,12 +1958,7 @@
                     "id": "KUGqtLAr51",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -0.9
                   },
@@ -2846,12 +1966,7 @@
                     "id": "Y2SbwNFsHD",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.55
                   }
@@ -2865,12 +1980,7 @@
                     "id": "bL-KoXzca-",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.8
                   },
@@ -2878,12 +1988,7 @@
                     "id": "pX1RfWskKS",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -1.67
                   }
@@ -2897,12 +2002,7 @@
                     "id": "ntq3-Frnr7",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.1
                   },
@@ -2910,12 +2010,7 @@
                     "id": "upSHrXs_15",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1.02
                   }
@@ -2929,12 +2024,7 @@
                     "id": "sxaNz3jhiC",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   },
@@ -2942,12 +2032,7 @@
                     "id": "JYYB-_-a9Y",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": -2.6
                   }
@@ -2961,12 +2046,7 @@
                     "id": "FnPbkJ2-RP",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 33
                   },
@@ -2974,12 +2054,7 @@
                     "id": "Vlu86P88i3",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 28
                   }
@@ -3006,12 +2081,7 @@
                     "id": "0VXABW4-PW",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.15,
-                      0.7
-                    ],
+                    "handles": [0.5, 1, 0.15, 0.7],
                     "type": "bezier",
                     "value": 1
                   },
@@ -3019,12 +2089,7 @@
                     "id": "7Xpu0u56-s",
                     "position": 3,
                     "connectedRight": false,
-                    "handles": [
-                      0.35,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.35, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0.3
                   }
@@ -3038,12 +2103,7 @@
                     "id": "bKxAHVhrTz",
                     "position": 0,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -3051,12 +2111,7 @@
                     "id": "5GjlUnZRsF",
                     "position": 0.25,
                     "connectedRight": true,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 0
                   },
@@ -3064,12 +2119,7 @@
                     "id": "0QJx-Ktkrx",
                     "position": 1.4,
                     "connectedRight": false,
-                    "handles": [
-                      0.5,
-                      1,
-                      0.5,
-                      0
-                    ],
+                    "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
                     "value": 1
                   }
@@ -3086,7 +2136,5 @@
     }
   },
   "definitionVersion": "0.4.0",
-  "revisionHistory": [
-    "JpWD3LFzdo"
-  ]
+  "revisionHistory": ["JpWD3LFzdo"]
 }

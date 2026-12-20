@@ -64,7 +64,7 @@ export function Crucible() {
         </group>
       ))}
 
-      <group name="Crucible_Wheel" position={[0, axleY, SPAN + 0.14]}>
+      <group name="Crucible_Wheel" position={[0, axleY, -SPAN - 0.14]}>
         <mesh castShadow material={m.iron}>
           <torusGeometry args={[0.2, 0.018, 8, 32]} />
         </mesh>

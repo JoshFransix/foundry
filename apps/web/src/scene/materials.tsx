@@ -30,7 +30,14 @@ function createMaterials() {
       core: 1,
     }),
     molten: createMolten({ name: 'M_Molten', heat: 0.96, gain: 2.4, scale: 7, flow: 0.08 }),
-    pour: createMolten({ name: 'M_Pour', heat: 0.97, gain: 2.8, scale: 5, flow: 2.4, stream: true }),
+    pour: createMolten({
+      name: 'M_Pour',
+      heat: 0.97,
+      gain: 2.8,
+      scale: 5,
+      flow: 2.4,
+      stream: true,
+    }),
     window: new MeshBasicMaterial({ name: 'M_Window', color: '#1a222c', side: DoubleSide }),
   }
 }

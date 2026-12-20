@@ -1,4 +1,4 @@
-import type { ISheet } from '@theatre/core'
+import { type ISheet, types } from '@theatre/core'
 import { project } from './project'
 import { cameraProps, point, unit } from './props'
 
@@ -9,7 +9,9 @@ export const pour = {
   camera: pourSheet.object('Camera', camera),
   crucible: pourSheet.object('Crucible', { tilt: unit(0) }),
   /** 0 to 1 the head of the stream travels down, 1 to 2 the tail follows it. */
-  stream: pourSheet.object('Stream', { flow: unit(0) }),
+  stream: pourSheet.object('Stream', {
+    flow: types.number(0, { range: [0, 2], nudgeMultiplier: 0.01 }),
+  }),
   metal: pourSheet.object('Metal', { fill: unit(0), heat: unit(1) }),
 }
 /** Where the crucible holds, lifted and ready, while the wallet asks for a signature. */
