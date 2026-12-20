@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Big_Shoulders, Newsreader } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { themeScript } from '@/ui/theme'
+import { Providers } from '@/web3/Providers'
 import './globals.css'
 
 const display = Big_Shoulders({
@@ -40,7 +41,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   )
 }

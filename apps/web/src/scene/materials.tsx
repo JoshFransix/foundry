@@ -1,9 +1,9 @@
 'use client'
 
+import { useFrame } from '@react-three/fiber'
 import { createContext, type ReactNode, useContext, useEffect, useMemo } from 'react'
-import { Color, DoubleSide, MeshBasicMaterial, MeshStandardMaterial } from 'three'
-
-export const FURNACE_GLOW = new Color('#c4360a')
+import { DoubleSide, MeshBasicMaterial, MeshStandardMaterial } from 'three'
+import { createMolten } from './shaders/molten'
 
 function createMaterials() {
   return {
@@ -22,23 +22,10 @@ function createMaterials() {
       roughness: 0.32,
       metalness: 0.85,
     }),
-    // Glow is unlit and skips tone mapping, so it shows exactly the colour picked here.
-    furnace: new MeshBasicMaterial({
-      name: 'M_Furnace_Emissive',
-      color: FURNACE_GLOW.clone(),
-      toneMapped: false,
-    }),
-    molten: new MeshBasicMaterial({
-      name: 'M_Molten',
-      color: '#ff8a2a',
-      toneMapped: false,
-    }),
-    window: new MeshBasicMaterial({
-      name: 'M_Window',
-      color: '#252c35',
-      toneMapped: false,
-      side: DoubleSide,
-    }),
+    furnace: createMolten({ name: 'M_Furnace_Emissive', heat: 0.82, scale: 3, flow: 0.25, core: 1 }),
+    molten: createMolten({ name: 'M_Molten', heat: 0.96, scale: 7, flow: 0.08 }),
+    pour: createMolten({ name: 'M_Pour', heat: 0.97, scale: 5, flow: 2.4, stream: true }),
+    window: new MeshBasicMaterial({ name: 'M_Window', color: '#1a222c', side: DoubleSide }),
   }
 }
 
@@ -48,6 +35,12 @@ const MaterialsContext = createContext<FoundryMaterials | null>(null)
 
 export function MaterialsProvider({ children }: { children: ReactNode }) {
   const materials = useMemo(() => createMaterials(), [])
+  useFrame(({ clock }) => {
+    const t = clock.elapsedTime
+    materials.furnace.uniforms.uTime.value = t
+    materials.molten.uniforms.uTime.value = t
+    materials.pour.uniforms.uTime.value = t
+  })
   useEffect(() => () => Object.values(materials).forEach((m) => m.dispose()), [materials])
   return <MaterialsContext value={materials}>{children}</MaterialsContext>
 }

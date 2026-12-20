@@ -1,4 +1,4 @@
-import { BENCH } from './layout'
+import { BENCH, FLASK_HEIGHT } from './layout'
 import { useMaterials } from './materials'
 
 const SIZE = { w: 1.8, d: 0.9, plate: 0.08 }
@@ -8,7 +8,7 @@ const LEGS = [
   [-0.82, 0.38],
   [0.82, 0.38],
 ] as const
-const FLASK = { w: 0.62, h: 0.18, wall: 0.04 }
+const FLASK = { w: 0.62, h: FLASK_HEIGHT, wall: 0.04 }
 
 export function Bench() {
   const m = useMaterials()

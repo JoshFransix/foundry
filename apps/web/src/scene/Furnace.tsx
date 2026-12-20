@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import type { PointLight } from 'three'
 import { walkFurnace } from '@/theatre/walk'
 import { FURNACE, ROOM } from './layout'
-import { FURNACE_GLOW, useMaterials } from './materials'
+import { useMaterials } from './materials'
 
 interface FurnaceProps {
   shadows: boolean
@@ -33,7 +33,7 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
       Math.sin(t * 7.3) * 0.5 + Math.sin(t * 13.1 + 1.7) * 0.3 + Math.sin(t * 2.3) * 0.2
     const k = 1 + wobble * flicker * 0.5
     if (light.current) light.current.intensity = intensity * k
-    m.furnace.color.copy(FURNACE_GLOW).multiplyScalar(Math.min(1, 0.85 + 0.15 * k))
+    m.furnace.uniforms.uGain.value = 0.85 + 0.25 * k
   })
 
   return (
@@ -61,9 +61,6 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
       <group position={[0, FURNACE.mouthY, mouthZ]}>
         <mesh name="Furnace_Mouth" material={m.furnace}>
           <planeGeometry args={[MOUTH.width, MOUTH.height]} />
-        </mesh>
-        <mesh name="Furnace_Core" position={[0, -0.08, 0.005]} material={m.molten}>
-          <planeGeometry args={[MOUTH.width * 0.55, MOUTH.height * 0.45]} />
         </mesh>
         {[-1, 1].map((side) => (
           <mesh

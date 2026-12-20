@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { CastPanel } from './CastPanel'
 import styles from './story.module.css'
 
 interface ChapterProps {
@@ -59,6 +60,7 @@ export function Story() {
           Your wallet signs the mint and the pour starts straight away. The metal cools in the mould
           for as long as the network takes. If the transaction fails, the cast cracks.
         </p>
+        <CastPanel />
       </Chapter>
 
       <Chapter index="05" label="Shelf" title="Stamped and shelved">

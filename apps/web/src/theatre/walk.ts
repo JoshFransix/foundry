@@ -1,14 +1,8 @@
 import { types } from '@theatre/core'
 import { project } from './project'
+import { point } from './props'
 
 export const walkSheet = project.sheet('Walk')
-
-const point = (x: number, y: number, z: number) =>
-  types.compound({
-    x: types.number(x, { nudgeMultiplier: 0.01 }),
-    y: types.number(y, { nudgeMultiplier: 0.01 }),
-    z: types.number(z, { nudgeMultiplier: 0.01 }),
-  })
 
 export const walkCamera = walkSheet.object('Camera', {
   position: point(2, 1.7, 9),
