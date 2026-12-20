@@ -1,14 +1,20 @@
-.layer {
+.layer,
+.still {
   position: fixed;
-  inset: 0;
+  inset: var(--header-h) 0 0 var(--panel);
   z-index: 0;
 }
 
 .still {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
   background:
     radial-gradient(60% 50% at 22% 62%, rgb(255 106 26 / 0.32), transparent 70%),
     radial-gradient(30% 24% at 24% 58%, rgb(255 168 90 / 0.28), transparent 70%), #070605;
+}
+
+@media (max-width: 47.99rem) {
+  .layer,
+  .still {
+    inset: var(--header-h) 0 auto;
+    height: var(--stage-h);
+  }
 }

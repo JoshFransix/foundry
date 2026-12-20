@@ -11,6 +11,9 @@
 :root {
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 4.25rem;
+  --panel: clamp(22rem, 38vw, 36rem);
+  --stage-h: 50svh;
   color-scheme: dark;
   --bg: #0b0a09;
   --ink: #ece4d8;

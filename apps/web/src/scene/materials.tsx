@@ -1,30 +1,43 @@
 'use client'
 
 import { createContext, type ReactNode, useContext, useEffect, useMemo } from 'react'
-import { Color, MeshStandardMaterial } from 'three'
+import { Color, DoubleSide, MeshStandardMaterial } from 'three'
 
 function createMaterials() {
   return {
-    brick: new MeshStandardMaterial({ name: 'M_Brick', color: '#3b2b22', roughness: 0.95 }),
+    brick: new MeshStandardMaterial({ name: 'M_Brick', color: '#6a4532', roughness: 0.92 }),
     iron: new MeshStandardMaterial({
       name: 'M_Iron',
-      color: '#2a2622',
-      roughness: 0.55,
-      metalness: 0.35,
+      color: '#4a443d',
+      roughness: 0.48,
+      metalness: 0.55,
     }),
-    soot: new MeshStandardMaterial({ name: 'M_Soot', color: '#14110f', roughness: 1 }),
-    sand: new MeshStandardMaterial({ name: 'M_Sand', color: '#4d3d2d', roughness: 1 }),
+    soot: new MeshStandardMaterial({ name: 'M_Soot', color: '#2a231d', roughness: 0.88 }),
+    sand: new MeshStandardMaterial({ name: 'M_Sand', color: '#8a6e50', roughness: 1 }),
     bronze: new MeshStandardMaterial({
       name: 'M_Bronze',
-      color: '#a06c3c',
-      roughness: 0.35,
-      metalness: 0.6,
+      color: '#b07a45',
+      roughness: 0.32,
+      metalness: 0.85,
     }),
     furnace: new MeshStandardMaterial({
       name: 'M_Furnace_Emissive',
       color: '#000000',
       emissive: new Color('#ff5a14'),
       emissiveIntensity: 5,
+    }),
+    molten: new MeshStandardMaterial({
+      name: 'M_Molten',
+      color: '#000000',
+      emissive: new Color('#ff9a3c'),
+      emissiveIntensity: 3,
+    }),
+    window: new MeshStandardMaterial({
+      name: 'M_Window',
+      color: '#000000',
+      emissive: new Color('#5d6f82'),
+      emissiveIntensity: 0.35,
+      side: DoubleSide,
     }),
   }
 }

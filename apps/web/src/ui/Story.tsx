@@ -29,7 +29,7 @@ function Chapter({ index, label, title, children, as: Heading = 'h2' }: ChapterP
 export function Story() {
   return (
     <main id="top" className={styles.story}>
-      <div className={styles.scrim} aria-hidden="true" />
+      <div className={styles.panel} aria-hidden="true" />
       <Chapter index="01" label="Floor" title="Foundry" as="h1">
         <p>
           Every token here is a small bronze cast. You choose a mould, the crucible pours, and a

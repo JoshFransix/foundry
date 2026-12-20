@@ -2,30 +2,43 @@ import { type MouldKey, moulds } from '@foundry/chain'
 import { RACK } from './layout'
 import { type FoundryMaterials, useMaterials } from './materials'
 
-const BOARDS = [0.6, RACK.shelfY, 1.7]
-const BLOCK = { w: 0.5, h: 0.16 }
+const BOARDS = [0.45, RACK.shelfY, 1.85]
+const DEPTH = 0.75
+const SPAN = { from: -5.3, to: 0.8 }
+const BLOCK = { w: 0.5, h: 0.18 }
 
 export function MouldRack() {
   const m = useMaterials()
+  const length = SPAN.to - SPAN.from
+  const centre = (SPAN.from + SPAN.to) / 2
+  const top = BOARDS[BOARDS.length - 1]! + 0.15
   return (
     <group name="Mould_Rack" position={[RACK.x, 0, 0]}>
       {BOARDS.map((y) => (
         <mesh
           key={y}
           name="Mould_Rack_Board"
-          position={[0, y - 0.03, -2.25]}
+          position={[0, y - 0.025, centre]}
           castShadow
           receiveShadow
           material={m.iron}
         >
-          <boxGeometry args={[0.7, 0.05, 6]} />
+          <boxGeometry args={[DEPTH, 0.05, length]} />
         </mesh>
       ))}
-      {[-5.2, 0.7].map((z) => (
-        <mesh key={z} name="Mould_Rack_Upright" position={[0, 1, z]} castShadow material={m.iron}>
-          <boxGeometry args={[0.7, 2, 0.06]} />
-        </mesh>
-      ))}
+      {[SPAN.from, centre, SPAN.to].map((z) =>
+        [-1, 1].map((s) => (
+          <mesh
+            key={`${z}${s}`}
+            name="Mould_Rack_Post"
+            position={[(s * (DEPTH - 0.05)) / 2, top / 2, z]}
+            castShadow
+            material={m.iron}
+          >
+            <boxGeometry args={[0.05, top, 0.05]} />
+          </mesh>
+        )),
+      )}
       {moulds.map((mould, i) => (
         <group
           key={mould.key}
@@ -54,7 +67,7 @@ function Cavity({ shape, m }: { shape: MouldKey; m: FoundryMaterials }) {
       )
     case 'ring':
       return (
-        <mesh rotation-x={Math.PI / 2} material={m.soot}>
+        <mesh rotation-x={-Math.PI / 2} material={m.soot}>
           <ringGeometry args={[0.08, 0.14, 40]} />
         </mesh>
       )

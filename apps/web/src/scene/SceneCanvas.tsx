@@ -3,7 +3,7 @@
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { lazy, Suspense, useEffect, useRef } from 'react'
-import { AgXToneMapping, PCFSoftShadowMap } from 'three'
+import { AgXToneMapping, PCFShadowMap } from 'three'
 import { desktopAssets, mobileAssets } from '@/loading/manifest'
 import { loadAssets } from '@/loading/load'
 import { useExperience } from '@/state/experience'
@@ -44,7 +44,7 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
       <Canvas
         frameloop={active ? 'always' : 'never'}
         dpr={profile.dpr}
-        shadows={profile.shadows ? { type: PCFSoftShadowMap } : false}
+        shadows={profile.shadows ? { type: PCFShadowMap } : false}
         gl={{ antialias: profile.antialias, powerPreference: 'high-performance' }}
         camera={{ fov: 40, near: 0.1, far: 60, position: [2, 1.7, 9] }}
         onCreated={({ gl }) => {

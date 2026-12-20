@@ -1,26 +1,44 @@
 import { PRESS } from './layout'
 import { useMaterials } from './materials'
 
+const BASE = { w: 1.3, h: 0.75, d: 0.9 }
+const CROWN_Y = 2.25
+const BAR_Y = 2.95
+const BAR = 2.6
+
 export function Press() {
   const m = useMaterials()
   return (
     <group name="Press" position={[...PRESS]}>
-      <mesh name="Press_Base" position-y={0.4} castShadow receiveShadow material={m.iron}>
-        <boxGeometry args={[1.5, 0.8, 0.8]} />
+      <mesh name="Press_Base" position-y={BASE.h / 2} castShadow receiveShadow material={m.iron}>
+        <boxGeometry args={[BASE.w, BASE.h, BASE.d]} />
       </mesh>
-      {[-0.6, 0.6].map((x) => (
-        <mesh key={x} name="Press_Post" position={[x, 1.6, 0]} castShadow material={m.iron}>
-          <boxGeometry args={[0.18, 1.6, 0.18]} />
+      {[-0.48, 0.48].map((x) => (
+        <mesh key={x} name="Press_Post" position={[x, (BASE.h + CROWN_Y) / 2, 0]} castShadow material={m.iron}>
+          <cylinderGeometry args={[0.07, 0.08, CROWN_Y - BASE.h, 16]} />
         </mesh>
       ))}
-      <mesh name="Press_Beam" position-y={2.45} castShadow material={m.iron}>
-        <boxGeometry args={[1.5, 0.25, 0.4]} />
+      <mesh name="Press_Crown" position-y={CROWN_Y} castShadow material={m.iron}>
+        <boxGeometry args={[BASE.w + 0.1, 0.32, 0.5]} />
       </mesh>
-      <mesh name="Press_Die" position-y={0.85} receiveShadow material={m.iron}>
-        <boxGeometry args={[0.5, 0.1, 0.5]} />
+      <mesh name="Press_Screw" position-y={(CROWN_Y + BAR_Y) / 2 - 0.25} castShadow material={m.iron}>
+        <cylinderGeometry args={[0.055, 0.055, BAR_Y - CROWN_Y + 0.9, 12]} />
       </mesh>
-      <mesh name="Press_Ram" position-y={1.95} castShadow material={m.iron}>
-        <boxGeometry args={[0.4, 0.6, 0.4]} />
+      <group name="Press_Bar" position-y={BAR_Y}>
+        <mesh rotation-z={Math.PI / 2} castShadow material={m.iron}>
+          <cylinderGeometry args={[0.035, 0.035, BAR, 12]} />
+        </mesh>
+        {[-1, 1].map((s) => (
+          <mesh key={s} position-x={(s * BAR) / 2} castShadow material={m.iron}>
+            <sphereGeometry args={[0.15, 20, 14]} />
+          </mesh>
+        ))}
+      </group>
+      <mesh name="Press_Die" position-y={BASE.h + 0.04} receiveShadow material={m.iron}>
+        <cylinderGeometry args={[0.2, 0.22, 0.08, 28]} />
+      </mesh>
+      <mesh name="Press_Ram" position-y={1.65} castShadow material={m.iron}>
+        <cylinderGeometry args={[0.16, 0.16, 0.42, 24]} />
       </mesh>
     </group>
   )

@@ -5,10 +5,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem var(--gutter);
+  height: var(--header-h);
+  padding: 0 var(--gutter);
   border-bottom: 1px solid var(--rule);
-  background: color-mix(in oklab, var(--bg) 70%, transparent);
-  backdrop-filter: blur(10px);
+  background: var(--bg);
+  transition: background-color 400ms var(--ease-out);
 }
 
 .wordmark {
