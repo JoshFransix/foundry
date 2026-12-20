@@ -19,7 +19,12 @@ export function Shelf() {
       {uprights.map((x) => (
         <group key={x} position-x={x}>
           {[-1, 1].map((s) => (
-            <mesh key={s} position={[0, HEIGHT / 2, (s * (DEPTH - 0.04)) / 2]} castShadow material={m.iron}>
+            <mesh
+              key={s}
+              position={[0, HEIGHT / 2, (s * (DEPTH - 0.04)) / 2]}
+              castShadow
+              material={m.iron}
+            >
               <boxGeometry args={[0.05, HEIGHT, 0.04]} />
             </mesh>
           ))}

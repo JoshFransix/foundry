@@ -39,7 +39,12 @@ export function Crucible() {
           <torusGeometry args={[0.2, 0.018, 8, 32]} />
         </mesh>
         {SPOKES.map((a) => (
-          <mesh key={a} rotation-z={a} position={[Math.cos(a) * 0.1, Math.sin(a) * 0.1, 0]} material={m.iron}>
+          <mesh
+            key={a}
+            rotation-z={a}
+            position={[Math.cos(a) * 0.1, Math.sin(a) * 0.1, 0]}
+            material={m.iron}
+          >
             <boxGeometry args={[0.2, 0.016, 0.016]} />
           </mesh>
         ))}
@@ -55,7 +60,13 @@ export function Crucible() {
         <mesh name="Crucible_Melt" position-y={0.17} rotation-x={-Math.PI / 2} material={m.molten}>
           <circleGeometry args={[0.285, 32]} />
         </mesh>
-        <mesh name="Crucible_Spout" position={[0.33, 0.235, 0]} rotation-z={-0.35} castShadow material={m.iron}>
+        <mesh
+          name="Crucible_Spout"
+          position={[0.33, 0.235, 0]}
+          rotation-z={-0.35}
+          castShadow
+          material={m.iron}
+        >
           <boxGeometry args={[0.12, 0.03, 0.12]} />
         </mesh>
         <object3D name="Crucible_Lip" position={[0.38, 0.25, 0]} />

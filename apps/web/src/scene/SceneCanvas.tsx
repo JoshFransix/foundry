@@ -52,7 +52,6 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
           gl.toneMappingExposure = 1.15
           // Nothing that casts a shadow moves during the walk, so the shadow map is drawn on demand.
           gl.shadowMap.autoUpdate = false
-          gl.shadowMap.needsUpdate = true
         }}
       >
         <PerformanceMonitor

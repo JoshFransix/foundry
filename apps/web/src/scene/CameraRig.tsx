@@ -6,6 +6,14 @@ import { useExperience } from '@/state/experience'
 import { walkCamera, walkSheet } from '@/theatre/walk'
 
 const SMOOTHING = 4
+// Shots are framed on the desktop stage; narrower stages widen the lens to keep the same width.
+const FRAMED_ASPECT = 1.05
+
+function fitFov(fov: number, aspect: number): number {
+  if (aspect >= FRAMED_ASPECT) return fov
+  const half = Math.tan((fov * MathUtils.DEG2RAD) / 2) * (FRAMED_ASPECT / aspect)
+  return 2 * Math.atan(half) * MathUtils.RAD2DEG
+}
 
 interface CameraRigProps {
   /** Off while Studio owns the playhead. */
@@ -29,10 +37,11 @@ export function CameraRig({ followScroll }: CameraRigProps) {
       }
     }
 
-    const { position, target: t, fov } = walkCamera.value
+    const { position, target: t } = walkCamera.value
     camera.position.set(position.x, position.y, position.z)
     camera.lookAt(target.set(t.x, t.y, t.z))
-    if (camera.fov !== fov) {
+    const fov = fitFov(walkCamera.value.fov, camera.aspect)
+    if (Math.abs(camera.fov - fov) > 1e-3) {
       camera.fov = fov
       camera.updateProjectionMatrix()
     }

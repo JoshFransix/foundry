@@ -4,13 +4,12 @@ import { type FoundryMaterials, useMaterials } from './materials'
 
 const BOARDS = [0.45, RACK.shelfY, 1.85]
 const DEPTH = 0.75
-const SPAN = { from: -5.3, to: 0.8 }
 const BLOCK = { w: 0.5, h: 0.18 }
 
 export function MouldRack() {
   const m = useMaterials()
-  const length = SPAN.to - SPAN.from
-  const centre = (SPAN.from + SPAN.to) / 2
+  const length = RACK.to - RACK.from
+  const centre = (RACK.from + RACK.to) / 2
   const top = BOARDS[BOARDS.length - 1]! + 0.15
   return (
     <group name="Mould_Rack" position={[RACK.x, 0, 0]}>
@@ -26,7 +25,7 @@ export function MouldRack() {
           <boxGeometry args={[DEPTH, 0.05, length]} />
         </mesh>
       ))}
-      {[SPAN.from, centre, SPAN.to].map((z) =>
+      {[RACK.from, centre, RACK.to].map((z) =>
         [-1, 1].map((s) => (
           <mesh
             key={`${z}${s}`}

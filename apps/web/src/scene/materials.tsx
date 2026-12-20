@@ -1,7 +1,9 @@
 'use client'
 
 import { createContext, type ReactNode, useContext, useEffect, useMemo } from 'react'
-import { Color, DoubleSide, MeshStandardMaterial } from 'three'
+import { Color, DoubleSide, MeshBasicMaterial, MeshStandardMaterial } from 'three'
+
+export const FURNACE_GLOW = new Color('#c4360a')
 
 function createMaterials() {
   return {
@@ -20,23 +22,21 @@ function createMaterials() {
       roughness: 0.32,
       metalness: 0.85,
     }),
-    furnace: new MeshStandardMaterial({
+    // Glow is unlit and skips tone mapping, so it shows exactly the colour picked here.
+    furnace: new MeshBasicMaterial({
       name: 'M_Furnace_Emissive',
-      color: '#000000',
-      emissive: new Color('#ff5a14'),
-      emissiveIntensity: 5,
+      color: FURNACE_GLOW.clone(),
+      toneMapped: false,
     }),
-    molten: new MeshStandardMaterial({
+    molten: new MeshBasicMaterial({
       name: 'M_Molten',
-      color: '#000000',
-      emissive: new Color('#ff9a3c'),
-      emissiveIntensity: 3,
+      color: '#ff8a2a',
+      toneMapped: false,
     }),
-    window: new MeshStandardMaterial({
+    window: new MeshBasicMaterial({
       name: 'M_Window',
-      color: '#000000',
-      emissive: new Color('#5d6f82'),
-      emissiveIntensity: 0.35,
+      color: '#252c35',
+      toneMapped: false,
       side: DoubleSide,
     }),
   }

@@ -52,7 +52,12 @@ export function Room() {
       <mesh name="Floor" rotation-x={-Math.PI / 2} receiveShadow material={m.soot}>
         <planeGeometry args={[26, 22]} />
       </mesh>
-      <mesh name="Wall_Back" position={[1, ROOM.roof / 2, ROOM.back]} receiveShadow material={m.brick}>
+      <mesh
+        name="Wall_Back"
+        position={[1, ROOM.roof / 2, ROOM.back]}
+        receiveShadow
+        material={m.brick}
+      >
         <boxGeometry args={[24, ROOM.roof, 0.4]} />
       </mesh>
       <mesh

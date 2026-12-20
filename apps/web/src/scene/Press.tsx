@@ -14,14 +14,25 @@ export function Press() {
         <boxGeometry args={[BASE.w, BASE.h, BASE.d]} />
       </mesh>
       {[-0.48, 0.48].map((x) => (
-        <mesh key={x} name="Press_Post" position={[x, (BASE.h + CROWN_Y) / 2, 0]} castShadow material={m.iron}>
+        <mesh
+          key={x}
+          name="Press_Post"
+          position={[x, (BASE.h + CROWN_Y) / 2, 0]}
+          castShadow
+          material={m.iron}
+        >
           <cylinderGeometry args={[0.07, 0.08, CROWN_Y - BASE.h, 16]} />
         </mesh>
       ))}
       <mesh name="Press_Crown" position-y={CROWN_Y} castShadow material={m.iron}>
         <boxGeometry args={[BASE.w + 0.1, 0.32, 0.5]} />
       </mesh>
-      <mesh name="Press_Screw" position-y={(CROWN_Y + BAR_Y) / 2 - 0.25} castShadow material={m.iron}>
+      <mesh
+        name="Press_Screw"
+        position-y={(CROWN_Y + BAR_Y) / 2 - 0.25}
+        castShadow
+        material={m.iron}
+      >
         <cylinderGeometry args={[0.055, 0.055, BAR_Y - CROWN_Y + 0.9, 12]} />
       </mesh>
       <group name="Press_Bar" position-y={BAR_Y}>

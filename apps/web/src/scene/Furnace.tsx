@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import type { PointLight } from 'three'
 import { walkFurnace } from '@/theatre/walk'
 import { FURNACE, ROOM } from './layout'
-import { useMaterials } from './materials'
+import { FURNACE_GLOW, useMaterials } from './materials'
 
 interface FurnaceProps {
   shadows: boolean
@@ -33,7 +33,7 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
       Math.sin(t * 7.3) * 0.5 + Math.sin(t * 13.1 + 1.7) * 0.3 + Math.sin(t * 2.3) * 0.2
     const k = 1 + wobble * flicker * 0.5
     if (light.current) light.current.intensity = intensity * k
-    m.furnace.emissiveIntensity = 4 + 2 * k
+    m.furnace.color.copy(FURNACE_GLOW).multiplyScalar(Math.min(1, 0.85 + 0.15 * k))
   })
 
   return (
@@ -62,11 +62,13 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
         <mesh name="Furnace_Mouth" material={m.furnace}>
           <planeGeometry args={[MOUTH.width, MOUTH.height]} />
         </mesh>
+        <mesh name="Furnace_Core" position={[0, -0.08, 0.005]} material={m.molten}>
+          <planeGeometry args={[MOUTH.width * 0.55, MOUTH.height * 0.45]} />
+        </mesh>
         {[-1, 1].map((side) => (
           <mesh
             key={`v${side}`}
             position={[side * (MOUTH.width / 2 + 0.07), 0, 0.03]}
-            castShadow
             material={m.iron}
           >
             <boxGeometry args={[0.14, MOUTH.height + 0.28, 0.12]} />
@@ -76,13 +78,12 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
           <mesh
             key={`h${side}`}
             position={[0, side * (MOUTH.height / 2 + 0.07), 0.03]}
-            castShadow
             material={m.iron}
           >
             <boxGeometry args={[MOUTH.width + 0.28, 0.14, 0.12]} />
           </mesh>
         ))}
-        <mesh name="Furnace_Sill" position={[0, -MOUTH.height / 2 - 0.2, 0.2]} castShadow material={m.iron}>
+        <mesh name="Furnace_Sill" position={[0, -MOUTH.height / 2 - 0.2, 0.2]} material={m.iron}>
           <boxGeometry args={[MOUTH.width + 0.5, 0.06, 0.45]} />
         </mesh>
       </group>
@@ -90,9 +91,9 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
       <pointLight
         ref={light}
         name="Furnace_Light"
-        position={[0, FURNACE.mouthY, mouthZ + 0.45]}
+        position={[0, FURNACE.mouthY, mouthZ + 0.7]}
         color="#ff7b2e"
-        decay={2}
+        decay={1.5}
         castShadow={shadows}
         shadow-mapSize={[shadowMapSize, shadowMapSize]}
         shadow-bias={-0.0006}

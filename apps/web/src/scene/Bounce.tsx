@@ -2,12 +2,12 @@ import { Environment, Lightformer } from '@react-three/drei'
 import { FURNACE, ROOM } from './layout'
 
 /**
- * Baked once into a small cube map. It stands in for light bouncing off the walls, so shapes read
- * in the dark while the furnace stays the only direct light.
+ * Baked once into a small cube map. It stands in for light bouncing off the walls and a little sky
+ * through the roof, so shapes read in the dark while the furnace stays the only direct light.
  */
 export function Bounce() {
   return (
-    <Environment frames={1} resolution={64} environmentIntensity={0.55}>
+    <Environment frames={1} resolution={64} environmentIntensity={0.7}>
       <Lightformer
         form="rect"
         color="#ff7a2e"
@@ -24,10 +24,18 @@ export function Bounce() {
       />
       <Lightformer
         form="rect"
+        color="#58677a"
+        intensity={0.5}
+        position={[0, ROOM.roof + 2, 2]}
+        rotation-x={Math.PI / 2}
+        scale={[14, 10, 1]}
+      />
+      <Lightformer
+        form="rect"
         color="#3a2a20"
         intensity={0.6}
         position={[0, -0.5, 0]}
-        rotation-x={Math.PI / 2}
+        rotation-x={-Math.PI / 2}
         scale={[20, 20, 1]}
       />
     </Environment>

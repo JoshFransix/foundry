@@ -25,7 +25,12 @@ export function Bench() {
         <boxGeometry args={[SIZE.w, SIZE.plate, SIZE.d]} />
       </mesh>
       {LEGS.map(([x, z]) => (
-        <mesh key={`${x}${z}`} position={[x, (BENCH.top - SIZE.plate) / 2, z]} castShadow material={m.iron}>
+        <mesh
+          key={`${x}${z}`}
+          position={[x, (BENCH.top - SIZE.plate) / 2, z]}
+          castShadow
+          material={m.iron}
+        >
           <boxGeometry args={[0.08, BENCH.top - SIZE.plate, 0.08]} />
         </mesh>
       ))}
@@ -38,12 +43,24 @@ export function Bench() {
           <boxGeometry args={[FLASK.w - FLASK.wall, FLASK.h - 0.02, FLASK.w - FLASK.wall]} />
         </mesh>
         {[-1, 1].map((s) => (
-          <mesh key={`x${s}`} position-x={(s * (FLASK.w - FLASK.wall)) / 2} castShadow receiveShadow material={m.iron}>
+          <mesh
+            key={`x${s}`}
+            position-x={(s * (FLASK.w - FLASK.wall)) / 2}
+            castShadow
+            receiveShadow
+            material={m.iron}
+          >
             <boxGeometry args={[FLASK.wall, FLASK.h, FLASK.w]} />
           </mesh>
         ))}
         {[-1, 1].map((s) => (
-          <mesh key={`z${s}`} position-z={(s * (FLASK.w - FLASK.wall)) / 2} castShadow receiveShadow material={m.iron}>
+          <mesh
+            key={`z${s}`}
+            position-z={(s * (FLASK.w - FLASK.wall)) / 2}
+            castShadow
+            receiveShadow
+            material={m.iron}
+          >
             <boxGeometry args={[FLASK.w, FLASK.h, FLASK.wall]} />
           </mesh>
         ))}
