@@ -33,7 +33,7 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
       Math.sin(t * 7.3) * 0.5 + Math.sin(t * 13.1 + 1.7) * 0.3 + Math.sin(t * 2.3) * 0.2
     const k = 1 + wobble * flicker * 0.5
     if (light.current) light.current.intensity = intensity * k
-    m.furnace.uniforms.uGain.value = 0.85 + 0.25 * k
+    m.furnace.uniforms.uGain.value = 3 * (0.85 + 0.25 * k)
   })
 
   return (

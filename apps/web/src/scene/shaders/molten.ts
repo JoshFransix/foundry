@@ -1,4 +1,4 @@
-import { DoubleSide, ShaderMaterial, type IUniform } from 'three'
+import { DoubleSide, FrontSide, type IUniform, ShaderMaterial } from 'three'
 import { BLACKBODY, NOISE } from './chunks'
 
 export interface MoltenUniforms {
@@ -50,7 +50,7 @@ export function createMolten({
   return new ShaderMaterial({
     name,
     uniforms,
-    side: stream ? DoubleSide : undefined,
+    side: stream ? DoubleSide : FrontSide,
     defines: stream ? { STREAM: '' } : {},
     vertexShader: /* glsl */ `
       varying vec2 vUv;

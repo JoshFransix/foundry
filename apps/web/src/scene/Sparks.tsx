@@ -15,6 +15,18 @@ import { BLACKBODY } from './shaders/chunks'
 
 const LIFE = 0.9
 
+function seeded(count: number): Float32Array {
+  const out = new Float32Array(count)
+  let state = 0x9e3779b9
+  for (let i = 0; i < count; i++) {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t ^= t + Math.imul(t ^ (t >>> 7), 61 | t)
+    out[i] = ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+  return out
+}
+
 /**
  * Sparks thrown off where the stream hits the flask. Every particle's path is a pure function of
  * time and its seed, worked out in the vertex shader, so the CPU only feeds two uniforms a frame.
@@ -22,8 +34,7 @@ const LIFE = 0.9
 export function Sparks({ count }: { count: number }) {
   const geometry = useMemo(() => {
     const g = new BufferGeometry()
-    const seeds = new Float32Array(count * 4)
-    for (let i = 0; i < seeds.length; i++) seeds[i] = Math.random()
+    const seeds = seeded(count * 4)
     g.setAttribute('position', new BufferAttribute(new Float32Array(count * 3), 3))
     g.setAttribute('seed', new BufferAttribute(seeds, 4))
     return g

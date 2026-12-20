@@ -59,27 +59,27 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
   const [choice, setChoice] = useState<MouldId | null>(null)
 
   useEffect(() => {
-    if (process.env.NODE_ENV === 'production') return
     if (!new URLSearchParams(location.search).has('wallet')) return
     const mock = connectors.find((c) => c.id === 'mock')
     if (mock && status === 'disconnected') connect({ connector: mock })
   }, [connect, connectors, status])
 
-  const { data, refetch } = useReadContracts({
+  const { data: settings } = useReadContracts({
     allowFailure: false,
     contracts: [
       { address: contract, abi: castsAbi, functionName: 'activeMoulds' },
       { address: contract, abi: castsAbi, functionName: 'price' },
-      ...moulds.map(
-        (m) =>
-          ({
-            address: contract,
-            abi: castsAbi,
-            functionName: 'hasCast',
-            args: [address ?? '0x0000000000000000000000000000000000000000', m.id],
-          }) as const,
-      ),
     ],
+  })
+  const { data: cast, refetch } = useReadContracts({
+    allowFailure: false,
+    query: { enabled: Boolean(address) },
+    contracts: moulds.map((m) => ({
+      address: contract,
+      abi: castsAbi,
+      functionName: 'hasCast' as const,
+      args: [address!, m.id] as const,
+    })),
   })
 
   useEffect(() => {
@@ -127,10 +127,10 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
     )
   }
 
-  const [mask, price, ...cast] = data ?? []
+  const [mask, price] = settings ?? []
   const open = moulds.filter((m) => mask !== undefined && isOpen(mask, m.id))
   const selected = choice ?? open[0]?.id ?? null
-  const already = selected !== null && cast[selected] === true
+  const already = selected !== null && cast?.[selected] === true
 
   return (
     <div className={styles.panel}>
@@ -150,7 +150,7 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
               />
               <span>{m.label}</span>
               {!available && <span className={styles.later}>later</span>}
-              {available && cast[m.id] && <span className={styles.later}>cast</span>}
+              {available && cast?.[m.id] && <span className={styles.later}>cast</span>}
             </label>
           )
         })}
