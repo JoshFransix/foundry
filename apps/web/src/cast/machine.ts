@@ -3,12 +3,7 @@ import { BaseError, ContractFunctionRevertedError, UserRejectedRequestError } fr
 import type { Hash } from 'viem'
 
 export type FailReason =
-  | 'rejected'
-  | 'already-cast'
-  | 'mould-closed'
-  | 'wrong-payment'
-  | 'reverted'
-  | 'unknown'
+  'rejected' | 'already-cast' | 'mould-closed' | 'wrong-payment' | 'reverted' | 'unknown'
 
 export type CastState =
   | { status: 'idle' }

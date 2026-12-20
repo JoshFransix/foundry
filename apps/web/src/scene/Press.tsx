@@ -50,14 +50,14 @@ export function Press() {
           <cylinderGeometry args={[0.055, 0.055, BAR_Y - CROWN_Y + 0.9, 12]} />
         </mesh>
         <group name="Press_Bar" position-y={BAR_Y}>
-        <mesh rotation-z={Math.PI / 2} castShadow material={m.iron}>
-          <cylinderGeometry args={[0.035, 0.035, BAR, 12]} />
-        </mesh>
-        {[-1, 1].map((s) => (
-          <mesh key={s} position-x={(s * BAR) / 2} castShadow material={m.iron}>
-            <sphereGeometry args={[0.15, 20, 14]} />
+          <mesh rotation-z={Math.PI / 2} castShadow material={m.iron}>
+            <cylinderGeometry args={[0.035, 0.035, BAR, 12]} />
           </mesh>
-        ))}
+          {[-1, 1].map((s) => (
+            <mesh key={s} position-x={(s * BAR) / 2} castShadow material={m.iron}>
+              <sphereGeometry args={[0.15, 20, 14]} />
+            </mesh>
+          ))}
         </group>
       </group>
       <mesh name="Press_Die" position-y={BASE.h + 0.04} receiveShadow material={m.iron}>

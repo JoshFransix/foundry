@@ -1,4 +1,4 @@
-import type { ISheet, ISheetObject } from '@theatre/core'
+import type { ISheet } from '@theatre/core'
 import { project } from './project'
 import { cameraProps, point, unit } from './props'
 
@@ -46,7 +46,7 @@ export const crack = {
 
 export type CastSheetKey = 'pour' | 'cool' | 'stamp' | 'shelve' | 'crack'
 
-type Objects = Record<string, ISheetObject>
+type Objects = Record<string, { readonly value: unknown }>
 
 export const castSheets: Record<CastSheetKey, { sheet: ISheet; objects: Objects }> = {
   pour: { sheet: pourSheet, objects: pour },

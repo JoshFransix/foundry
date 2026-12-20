@@ -13,7 +13,10 @@ export interface TierProfile {
   dpr: [number, number]
   shadows: boolean
   shadowMapSize: number
-  antialias: boolean
+  /** MSAA samples on the scene buffer the post pass reads. */
+  samples: number
+  shimmer: boolean
+  sparks: number
 }
 
 export function chooseTier(s: DeviceSignals): Tier {
@@ -33,10 +36,19 @@ export function profileFor(tier: Tier, coarsePointer: boolean): TierProfile {
       dpr: [1, maxDpr],
       shadows: true,
       shadowMapSize: coarsePointer ? 1024 : 2048,
-      antialias: true,
+      samples: 4,
+      shimmer: true,
+      sparks: 260,
     }
   }
-  return { dpr: [1, Math.min(maxDpr, 1.25)], shadows: false, shadowMapSize: 0, antialias: false }
+  return {
+    dpr: [1, Math.min(maxDpr, 1.25)],
+    shadows: false,
+    shadowMapSize: 0,
+    samples: 0,
+    shimmer: false,
+    sparks: 110,
+  }
 }
 
 export function readSignals(): DeviceSignals {

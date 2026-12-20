@@ -43,7 +43,10 @@ export function Post({ samples, shimmer }: PostProps) {
 
   const pass = useMemo(() => {
     const geometry = new BufferGeometry()
-    geometry.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 3, -1, -1, 3]), 2))
+    geometry.setAttribute(
+      'position',
+      new BufferAttribute(new Float32Array([-1, -1, 3, -1, -1, 3]), 2),
+    )
     geometry.setAttribute('uv', new BufferAttribute(new Float32Array([0, 0, 2, 0, 0, 2]), 2))
     const material = new ShaderMaterial({
       name: 'M_Post',

@@ -20,7 +20,11 @@ export function startDirector(): () => void {
   let run = 0
 
   const enqueue = (id: number, step: () => Promise<unknown>) => {
-    queue = queue.then(() => (id === run ? step() : undefined)).catch(() => undefined)
+    queue = queue
+      .then(async () => {
+        if (id === run) await step()
+      })
+      .catch(() => undefined)
   }
 
   const playSheet = async (key: CastSheetKey, from: number, to: number) => {

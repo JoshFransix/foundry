@@ -41,5 +41,7 @@ describe('profileFor', () => {
     expect(profileFor('full', false).shadowMapSize).toBe(2048)
     expect(profileFor('full', true).shadowMapSize).toBe(1024)
     expect(profileFor('lite', false).shadows).toBe(false)
+    expect(profileFor('lite', false).shimmer).toBe(false)
+    expect(profileFor('full', false).samples).toBeGreaterThan(0)
   })
 })

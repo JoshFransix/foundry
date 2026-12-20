@@ -36,13 +36,21 @@ describe('cast machine', () => {
       hash,
     })
     expect(
-      run({ type: 'start', mould: 1 }, { type: 'signed', hash }, { type: 'confirmed', tokenId: 7n }),
+      run(
+        { type: 'start', mould: 1 },
+        { type: 'signed', hash },
+        { type: 'confirmed', tokenId: 7n },
+      ),
     ).toEqual({ status: 'confirmed', mould: 1, hash, tokenId: 7n })
   })
 
   it('keeps the hash when a sent transaction fails', () => {
     expect(
-      run({ type: 'start', mould: 1 }, { type: 'signed', hash }, { type: 'failed', reason: 'reverted' }),
+      run(
+        { type: 'start', mould: 1 },
+        { type: 'signed', hash },
+        { type: 'failed', reason: 'reverted' },
+      ),
     ).toEqual({ status: 'failed', mould: 1, reason: 'reverted', hash })
   })
 
@@ -70,7 +78,9 @@ describe('cast machine', () => {
 
 describe('classifyError', () => {
   it('spots a rejected signature', () => {
-    const error = new BaseError('wallet said no', { cause: new UserRejectedRequestError(new Error()) })
+    const error = new BaseError('wallet said no', {
+      cause: new UserRejectedRequestError(new Error()),
+    })
     expect(classifyError(error)).toBe('rejected')
   })
 

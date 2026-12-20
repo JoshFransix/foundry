@@ -6,10 +6,12 @@ import { lazy, Suspense, useEffect, useRef } from 'react'
 import { AgXToneMapping, PCFShadowMap } from 'three'
 import { desktopAssets, mobileAssets } from '@/loading/manifest'
 import { loadAssets } from '@/loading/load'
+import { startDirector } from '@/cast/director'
 import { useExperience } from '@/state/experience'
 import { profileFor } from '@/tier/tier'
 import { Atmosphere } from './Atmosphere'
 import { CameraRig } from './CameraRig'
+import { Post } from './Post'
 import { Scene } from './Scene'
 import styles from './scene.module.css'
 import { useCanvasActive } from './useCanvasActive'
@@ -28,6 +30,8 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
   const coarse = useExperience((s) => s.coarsePointer)
   const profile = profileFor(tier, coarse)
 
+  useEffect(() => startDirector(), [])
+
   useEffect(() => {
     const { setLoaded, setReady } = useExperience.getState()
     let cancelled = false
@@ -45,7 +49,7 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
         frameloop={active ? 'always' : 'never'}
         dpr={profile.dpr}
         shadows={profile.shadows ? { type: PCFShadowMap } : false}
-        gl={{ antialias: profile.antialias, powerPreference: 'high-performance' }}
+        gl={{ antialias: false, powerPreference: 'high-performance' }}
         camera={{ fov: 40, near: 0.1, far: 60, position: [2, 1.7, 9] }}
         onCreated={({ gl }) => {
           gl.toneMapping = AgXToneMapping
@@ -68,6 +72,7 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
           <Scene profile={profile} />
         </Suspense>
         <CameraRig followScroll={!studio} />
+        <Post samples={profile.samples} shimmer={profile.shimmer} />
         {StudioTools && studio && (
           <Suspense fallback={null}>
             <StudioTools />
