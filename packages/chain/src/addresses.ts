@@ -5,8 +5,12 @@ export interface Deployment {
   startBlock: bigint
 }
 
-// Keyed by chain id. Base Sepolia (84532) goes in once the deploy script has run.
-export const deployments: Partial<Record<number, Deployment>> = {}
+export const deployments: Partial<Record<number, Deployment>> = {
+  84532: {
+    address: '0xc5620164a35d79E9B95B6300D6F600ed00d48383',
+    startBlock: 75_156_481n,
+  },
+}
 
 export function deploymentFor(chainId: number): Deployment {
   const deployment = deployments[chainId]
