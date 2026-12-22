@@ -116,10 +116,14 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
               onClick={() => connect({ connector })}
             >
               {connector.icon && (
-                <span
+                // Wallet icons are data URIs, often raw SVG with quotes, which CSS url() and next/image mishandle.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
                   className={styles.icon}
-                  style={{ backgroundImage: `url("${connector.icon}")` }}
-                  aria-hidden="true"
+                  src={connector.icon.trim()}
+                  alt=""
+                  width={20}
+                  height={20}
                 />
               )}
               {walletLabel(connector)}
