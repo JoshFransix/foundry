@@ -2,16 +2,28 @@
 
 import { castsAbi, isOpen, type MouldId, moulds, shortAddress } from '@foundry/chain'
 import { useEffect, useState } from 'react'
-import { useAccount, useConnect, useDisconnect, useReadContracts, useSwitchChain } from 'wagmi'
+import {
+  type Connector,
+  useAccount,
+  useConnect,
+  useDisconnect,
+  useReadContracts,
+  useSwitchChain,
+} from 'wagmi'
 import type { CastState, FailReason } from '@/cast/machine'
 import { useCast } from '@/cast/useCast'
 import { castsDeployment, explorerTx, targetChain } from '@/web3/config'
 import styles from './cast-panel.module.css'
 
-const CONNECTOR_LABELS: Record<string, string> = {
-  injected: 'Browser wallet',
-  walletConnect: 'WalletConnect',
-  mock: 'Test wallet',
+function walletOptions(connectors: readonly Connector[]): Connector[] {
+  const announced = connectors.some((c) => c.type === 'injected' && c.id !== 'injected')
+  return connectors.filter((c) => !(announced && c.id === 'injected'))
+}
+
+function walletLabel(connector: Connector): string {
+  if (connector.id === 'injected') return 'Browser wallet'
+  if (connector.type === 'mock') return 'Test wallet'
+  return connector.name
 }
 
 const FAILURES: Record<FailReason, string> = {
@@ -95,7 +107,7 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
       <div className={styles.panel}>
         <p className={styles.muted}>Connect a wallet to cast.</p>
         <div className={styles.row}>
-          {connectors.map((connector) => (
+          {walletOptions(connectors).map((connector) => (
             <button
               key={connector.uid}
               type="button"
@@ -103,7 +115,14 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
               disabled={connecting}
               onClick={() => connect({ connector })}
             >
-              {CONNECTOR_LABELS[connector.type] ?? connector.name}
+              {connector.icon && (
+                <span
+                  className={styles.icon}
+                  style={{ backgroundImage: `url("${connector.icon}")` }}
+                  aria-hidden="true"
+                />
+              )}
+              {walletLabel(connector)}
             </button>
           ))}
         </div>
