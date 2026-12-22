@@ -26,6 +26,22 @@ function walletLabel(connector: Connector): string {
   return connector.name
 }
 
+// Wallets often hand over raw SVG, where a colour's # would end the data URI early.
+function iconSrc(icon: string): string {
+  const raw = icon.trim()
+  const head = /^data:image\/svg\+xml(;charset=[\w-]+)?,/i.exec(raw)
+  if (!head) return raw
+  return `data:image/svg+xml,${encodeURIComponent(decoded(raw.slice(head[0].length)))}`
+}
+
+function decoded(text: string): string {
+  try {
+    return decodeURIComponent(text)
+  } catch {
+    return text
+  }
+}
+
 const FAILURES: Record<FailReason, string> = {
   rejected: 'Signature declined. Nothing was poured.',
   'already-cast': 'This wallet has already cast from that mould.',
@@ -116,14 +132,16 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
               onClick={() => connect({ connector })}
             >
               {connector.icon && (
-                // Wallet icons are data URIs, often raw SVG with quotes, which CSS url() and next/image mishandle.
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   className={styles.icon}
-                  src={connector.icon.trim()}
+                  src={iconSrc(connector.icon)}
                   alt=""
                   width={20}
                   height={20}
+                  onError={(e) => {
+                    e.currentTarget.hidden = true
+                  }}
                 />
               )}
               {walletLabel(connector)}
