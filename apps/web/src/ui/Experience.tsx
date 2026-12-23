@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
 import { useExperience } from '@/state/experience'
 import { chooseTier, readSignals, type Tier } from '@/tier/tier'
-import styles from '@/scene/scene.module.css'
+import { Stills } from './Stills'
 
 const SceneCanvas = dynamic(() => import('@/scene/SceneCanvas'), { ssr: false })
 
@@ -19,8 +19,9 @@ export function Experience() {
     const signals = readSignals()
     const forced = params.get('tier') as Tier | null
     const { setTier, setReady, setStudio } = useExperience.getState()
-    const chosen = forced && TIERS.includes(forced) ? forced : chooseTier(signals)
-    setTier(chosen, signals.coarsePointer)
+    const pinned = forced !== null && TIERS.includes(forced)
+    const chosen = pinned ? forced : chooseTier(signals)
+    setTier(chosen, signals.coarsePointer, pinned)
     if (chosen === 'still') setReady()
 
     if (process.env.NODE_ENV !== 'production' && params.has('studio')) {
@@ -35,6 +36,6 @@ export function Experience() {
   }, [])
 
   if (tier === null || studio === null) return null
-  if (tier === 'still') return <div className={styles.still} aria-hidden="true" />
+  if (tier === 'still') return <Stills />
   return <SceneCanvas studio={studio} />
 }

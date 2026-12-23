@@ -22,10 +22,14 @@ const text = Newsreader({
   display: 'swap',
 })
 
+const description =
+  'Mint a bronze cast on Base Sepolia. Pick a mould, watch the pour, and get a token stamped with its number and your address.'
+
 export const metadata: Metadata = {
   title: 'Foundry',
-  description:
-    'Mint a bronze cast on Base Sepolia. Pick a mould, watch the pour, and get a token stamped with its number and your address.',
+  description,
+  openGraph: { title: 'Foundry', description, type: 'website' },
+  twitter: { card: 'summary_large_image' },
 }
 
 export const viewport: Viewport = {

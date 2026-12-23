@@ -3,6 +3,8 @@ import type { Tier } from '@/tier/tier'
 
 interface ExperienceState {
   tier: Tier | null
+  /** Set by ?tier=, which the frame rate monitor then leaves alone. */
+  tierPinned: boolean
   coarsePointer: boolean
   /** Scroll progress through the story, 0 to 1. Read in frame loops with getState(), not subscribed. */
   scroll: number
@@ -12,7 +14,7 @@ interface ExperienceState {
   freeCamera: boolean
   /** Null until the client has checked for ?studio. */
   studio: boolean | null
-  setTier: (tier: Tier, coarsePointer?: boolean) => void
+  setTier: (tier: Tier, coarsePointer?: boolean, pinned?: boolean) => void
   setScroll: (scroll: number) => void
   setLoaded: (loaded: number) => void
   setReady: () => void
@@ -22,14 +24,19 @@ interface ExperienceState {
 
 export const useExperience = create<ExperienceState>()((set) => ({
   tier: null,
+  tierPinned: false,
   coarsePointer: false,
   scroll: 0,
   loaded: 0,
   ready: false,
   freeCamera: false,
   studio: null,
-  setTier: (tier, coarsePointer) =>
-    set((s) => ({ tier, coarsePointer: coarsePointer ?? s.coarsePointer })),
+  setTier: (tier, coarsePointer, pinned) =>
+    set((s) => ({
+      tier,
+      coarsePointer: coarsePointer ?? s.coarsePointer,
+      tierPinned: pinned ?? s.tierPinned,
+    })),
   setScroll: (scroll) => set({ scroll }),
   setLoaded: (loaded) => set({ loaded }),
   setReady: () => set({ ready: true, loaded: 1 }),

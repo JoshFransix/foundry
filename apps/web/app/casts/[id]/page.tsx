@@ -11,10 +11,9 @@ const TOKEN_ID = /^[1-9]\d{0,17}$/
 
 export async function generateMetadata({ params }: CastPageProps): Promise<Metadata> {
   const { id } = await params
-  return {
-    title: `Cast #${id} · Foundry`,
-    description: `Bronze cast #${id}, poured and stamped on Base Sepolia.`,
-  }
+  const title = `Cast #${id} · Foundry`
+  const description = `Bronze cast #${id}, poured and stamped on Base Sepolia.`
+  return { title, description, openGraph: { title, description, type: 'website' } }
 }
 
 export default async function CastPage({ params }: CastPageProps) {

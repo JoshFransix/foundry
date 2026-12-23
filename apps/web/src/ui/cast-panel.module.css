@@ -71,7 +71,9 @@
 
 .button:disabled,
 .cast:disabled {
-  opacity: 0.45;
+  border-color: var(--rule);
+  background: none;
+  color: var(--ink-muted);
   cursor: not-allowed;
 }
 

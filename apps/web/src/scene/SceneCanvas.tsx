@@ -66,7 +66,8 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
           flipflops={1}
           bounds={() => [50, Infinity]}
           onDecline={() => {
-            if (useExperience.getState().tier === 'full') useExperience.getState().setTier('lite')
+            const { tier, tierPinned, setTier } = useExperience.getState()
+            if (tier === 'full' && !tierPinned) setTier('lite')
           }}
         />
         <Atmosphere />
