@@ -18,3 +18,18 @@
     height: var(--stage-h);
   }
 }
+
+.tag {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgb(236 228 216 / 0.2);
+  background: rgb(10 9 8 / 0.82);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #ece4d8;
+  pointer-events: none;
+}

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { SoundToggle } from './SoundToggle'
 import { ThemeToggle } from './ThemeToggle'
 import styles from './header.module.css'
@@ -5,9 +6,9 @@ import styles from './header.module.css'
 export function Header() {
   return (
     <header className={styles.header}>
-      <a href="#top" className={styles.wordmark}>
+      <Link href="/" className={styles.wordmark}>
         Foundry
-      </a>
+      </Link>
       <div className={styles.actions}>
         <span className={styles.network}>Base Sepolia</span>
         <SoundToggle />

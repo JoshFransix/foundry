@@ -25,6 +25,11 @@ export class CastsService {
     return { items, nextCursor: more && last ? encodeCursor(BigInt(last.tokenId)) : null }
   }
 
+  async one(tokenId: bigint): Promise<CastView | null> {
+    const row = await this.prisma.cast.findUnique({ where: { tokenId } })
+    return row ? toView(row) : null
+  }
+
   async after(tokenId: bigint): Promise<CastView[]> {
     const rows = await this.prisma.cast.findMany({
       where: { tokenId: { gt: tokenId } },

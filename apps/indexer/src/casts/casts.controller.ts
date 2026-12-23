@@ -5,6 +5,8 @@ import {
   Header,
   Headers,
   type MessageEvent,
+  NotFoundException,
+  Param,
   Query,
   Sse,
 } from '@nestjs/common'
@@ -12,6 +14,7 @@ import { EMPTY, from, interval, map, merge, mergeMap, type Observable } from 'rx
 import { z } from 'zod'
 import { CastStream, type StreamEvent } from './cast-stream'
 import { CastsService, decodeCursor, type Page } from './casts.service'
+import type { CastView } from './view'
 
 const HEARTBEAT_MS = 20_000
 
@@ -56,6 +59,15 @@ export class CastsController {
       merge(replay$, this.stream.events$).pipe(map(toMessage)),
       interval(HEARTBEAT_MS).pipe(map((): MessageEvent => ({ type: 'ping', data: '' }))),
     )
+  }
+
+  // Declared after the stream so /casts/stream never reaches it.
+  @Get(':id')
+  async one(@Param('id') id: string): Promise<CastView> {
+    if (!/^[1-9]\d{0,77}$/.test(id)) throw new BadRequestException({ id: ['expected a token id'] })
+    const cast = await this.casts.one(BigInt(id))
+    if (!cast) throw new NotFoundException()
+    return cast
   }
 }
 

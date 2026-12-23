@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { CastPanel } from './CastPanel'
+import { LatestCasts } from './LatestCasts'
 import styles from './story.module.css'
 
 interface ChapterProps {
@@ -68,6 +69,7 @@ export function Story() {
           Once it confirms, the press stamps the piece and it joins every other cast on the shelf.
           The image is drawn on chain, so the stamp you see here is the one in your wallet.
         </p>
+        <LatestCasts />
       </Chapter>
     </main>
   )

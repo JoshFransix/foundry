@@ -1,6 +1,8 @@
 .story {
   position: relative;
   z-index: 1;
+  /* The column only covers the panel; the rest of the stage belongs to the canvas. */
+  pointer-events: none;
 }
 
 .panel {
@@ -14,6 +16,7 @@
 
 .chapter {
   position: relative;
+  pointer-events: auto;
   display: flex;
   align-items: center;
   width: var(--panel);
