@@ -14,12 +14,12 @@ const LINES = [
  * Same strokes as CastArt.sol draws for a coin, in white so the texture can serve as an alpha map
  * for the stamped ink.
  */
-export function createStampTexture(tokenId: bigint, caster: Address): CanvasTexture {
+export function createStampTexture(tokenId: bigint, caster: Address, size = SIZE): CanvasTexture {
   const canvas = document.createElement('canvas')
-  canvas.width = SIZE
-  canvas.height = SIZE
+  canvas.width = size
+  canvas.height = size
   const ctx = canvas.getContext('2d')!
-  const k = SIZE / (COIN.r * 2)
+  const k = size / (COIN.r * 2)
 
   ctx.strokeStyle = '#fff'
   ctx.lineCap = 'round'

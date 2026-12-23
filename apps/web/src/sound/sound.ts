@@ -1,11 +1,14 @@
 import type { Howl } from 'howler'
 import { create } from 'zustand'
+import { createSynth, type Synth } from './synth'
 
 export type Cue = 'furnace' | 'pour' | 'hiss' | 'stamp' | 'crack'
 
 const SOUND_KEY = 'foundry-sound'
-const LOOPS: ReadonlySet<Cue> = new Set(['furnace'])
 const VOLUME: Record<Cue, number> = { furnace: 0.35, pour: 0.7, hiss: 0.5, stamp: 0.8, crack: 0.8 }
+
+// Cues with a file in public/sound/{cue}.webm and .mp3. The rest are synthesised.
+const RECORDED: ReadonlySet<Cue> = new Set<Cue>([])
 
 interface SoundState {
   on: boolean
@@ -26,36 +29,38 @@ export const useSound = create<SoundState>()((set) => ({
   },
 }))
 
-let howls: Map<Cue, Howl> | null = null
+const howls = new Map<Cue, Howl>()
+let synth: Synth | null = null
 
-// Howler stays out of the first load and is only fetched once someone turns sound on.
-async function load(): Promise<Map<Cue, Howl>> {
-  if (howls) return howls
+// Howler stays out of the first load; it is only fetched for cues that have a recording.
+async function recording(cue: Cue): Promise<Howl> {
+  const existing = howls.get(cue)
+  if (existing) return existing
   const { Howl } = await import('howler')
-  const cues: Cue[] = ['furnace', 'pour', 'hiss', 'stamp', 'crack']
-  howls = new Map(
-    cues.map((cue) => [
-      cue,
-      new Howl({
-        src: [`/sound/${cue}.webm`, `/sound/${cue}.mp3`],
-        loop: LOOPS.has(cue),
-        volume: VOLUME[cue],
-        preload: true,
-      }),
-    ]),
-  )
-  return howls
+  const howl = new Howl({
+    src: [`/sound/${cue}.webm`, `/sound/${cue}.mp3`],
+    loop: cue === 'furnace',
+    volume: VOLUME[cue],
+  })
+  howls.set(cue, howl)
+  return howl
 }
 
 export async function play(cue: Cue): Promise<void> {
   if (!useSound.getState().on) return
-  const howl = (await load()).get(cue)
-  if (!howl || (LOOPS.has(cue) && howl.playing())) return
-  howl.play()
+  if (RECORDED.has(cue)) {
+    const howl = await recording(cue)
+    if (cue !== 'furnace' || !howl.playing()) howl.play()
+    return
+  }
+  // Created synchronously so the context starts inside the click that turned sound on.
+  synth ??= createSynth()
+  synth.play(cue, VOLUME[cue])
 }
 
 function stopAll() {
-  howls?.forEach((howl) => howl.stop())
+  howls.forEach((howl) => howl.stop())
+  synth?.stop()
 }
 
 export function readSoundPreference(): boolean {

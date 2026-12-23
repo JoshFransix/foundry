@@ -1,5 +1,7 @@
+import { val } from '@theatre/core'
 import { Vector3 } from 'three'
 import { SLOT } from '@/scene/layout'
+import { LEAN } from '@/shelf/slots'
 import { castSheets, type CastSheetKey } from '@/theatre/cast'
 
 interface Point {
@@ -26,6 +28,12 @@ export const rig = {
   reveal: 0,
   piece: new Vector3(SLOT.x, SLOT.y - 0.015, SLOT.z),
   turn: 0,
+  /** Lean back onto the shelf rail, eased in as the piece lands. */
+  lean: 0,
+  /** Offset from where the Shelve sheet leaves the piece to the slot its token owns. */
+  landing: null as Vector3 | null,
+  /** Heat the piece had when it left the press; it cools to nothing on the way to the shelf. */
+  landingHeat: 0,
 }
 
 export function resetRig() {
@@ -38,6 +46,8 @@ export function resetRig() {
   rig.reveal = 0
   rig.piece.set(SLOT.x, SLOT.y - 0.015, SLOT.z)
   rig.turn = 0
+  rig.lean = 0
+  rig.landing = null
 }
 
 const copy = (to: Vector3, from: Point) => to.set(from.x, from.y, from.z)
@@ -67,4 +77,13 @@ export function syncRig() {
   }
   if (press) rig.ram = press.ram as number
   if (stamp) rig.reveal = stamp.reveal as number
+
+  if (rig.current === 'shelve' && rig.landing) {
+    const s = castSheets.shelve.sheet.sequence
+    const t = Math.min(s.position / val(s.pointer.length), 1)
+    const k = t * t * t * (t * (t * 6 - 15) + 10)
+    rig.piece.addScaledVector(rig.landing, k)
+    rig.lean = LEAN * k
+    rig.heat = rig.landingHeat * (1 - k)
+  }
 }

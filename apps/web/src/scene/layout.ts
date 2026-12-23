@@ -10,7 +10,7 @@ export const RACK = {
   slots: [-1.8, -0.6, 0.6, 1.8],
 } as const
 export const PRESS = [1.1, 0, -5.8] as const
-export const SHELF = { z: -7.1, from: -3.8, to: 0.2, heights: [0.9, 1.5, 2.1] } as const
+export const SHELF = { z: -7.1, from: -4.3, to: 0.4, heights: [0.9, 1.5, 2.1, 2.7] } as const
 export const ROOM = { back: -8, left: -10, roof: 7 } as const
 export const FLASK_HEIGHT = 0.18
 /** Top centre of the sand flask on the bench, where the metal lands. */

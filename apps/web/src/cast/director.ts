@@ -1,6 +1,9 @@
 import { val } from '@theatre/core'
+import { Vector3 } from 'three'
+import { slotOf, slots } from '@/shelf/slots'
+import { useShelf } from '@/shelf/store'
 import { play as cue } from '@/sound/sound'
-import { castSheets, type CastSheetKey, POUR_RAISED, STAMP_HIT } from '@/theatre/cast'
+import { castSheets, type CastSheetKey, POUR_RAISED, shelve, STAMP_HIT } from '@/theatre/cast'
 import type { CastState } from './machine'
 import { resetRig, rig, syncRig } from './rig'
 import { useCastStore } from './store'
@@ -10,6 +13,16 @@ const RELEASE_DELAY = 1200
 const sequence = (key: CastSheetKey) => castSheets[key].sheet.sequence
 const length = (key: CastSheetKey) => val(sequence(key).pointer.length)
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+/** Where the Shelve sheet leaves the piece, read from the sheet so Studio edits carry through. */
+function shelveEnd(): Vector3 {
+  const s = sequence('shelve')
+  const keep = s.position
+  s.position = length('shelve')
+  const { x, y, z } = shelve.piece.value.position
+  s.position = keep
+  return new Vector3(x, y, z)
+}
 
 /**
  * Turns transaction states into sheet playback. Steps queue in order, so a receipt that lands while
@@ -66,11 +79,30 @@ export function startDirector(): () => void {
         await playSheet('cool', 0, length('cool'))
       })
     } else if (state.status === 'confirmed') {
+      const { tokenId, mould, hash } = state
+      const slot = slots[slotOf(tokenId)]!
+      rig.landing = new Vector3(slot.x, slot.y, slot.z).sub(shelveEnd())
+      useShelf.getState().hold(tokenId)
+
       enqueue(id, async () => {
         setTimeout(() => void cue('stamp'), STAMP_HIT * 1000)
         await playSheet('stamp', 0, length('stamp'))
       })
-      enqueue(id, () => playSheet('shelve', 0, length('shelve')))
+      enqueue(id, () => {
+        rig.landingHeat = rig.heat
+        return playSheet('shelve', 0, length('shelve'))
+      })
+      enqueue(id, async () => {
+        // The piece now sits exactly where the shelf draws this token, so the two swap unseen.
+        const caster = useCastStore.getState().caster
+        rig.landing = null
+        if (!caster) {
+          useShelf.getState().unhold(tokenId)
+          return
+        }
+        useShelf.getState().place({ tokenId, caster, mould, txHash: hash })
+        rig.fill = 0
+      })
       enqueue(id, release)
     } else if (state.status === 'failed' && prev.status === 'signing') {
       enqueue(id, async () => {

@@ -60,7 +60,7 @@ export function Piece() {
     if (!g.visible) return
     g.position.copy(rig.piece)
     g.position.y -= (HEIGHT / 2) * (1 - fill)
-    g.rotation.x = rig.turn * (Math.PI / 2)
+    g.rotation.x = rig.turn * (Math.PI / 2) - rig.lean
     body.current.scale.y = Math.max(fill, 0.02)
 
     const u = metal.userData.uniforms
