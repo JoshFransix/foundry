@@ -12,12 +12,18 @@ import { Piece } from './Piece'
 import { Press } from './Press'
 import { Room } from './Room'
 import { Shelf } from './Shelf'
+import { ShelfCoins } from './ShelfCoins'
 import { Sparks } from './Sparks'
 import { Stream } from './Stream'
 
 const SHADOW_TAIL = 0.5
 
-export function Scene({ profile }: { profile: TierProfile }) {
+interface SceneProps {
+  profile: TierProfile
+  onOpenCast?: (tokenId: bigint) => void
+}
+
+export function Scene({ profile, onOpenCast }: SceneProps) {
   const gl = useThree((s) => s.gl)
   const lastDirected = useRef(-Infinity)
 
@@ -44,6 +50,7 @@ export function Scene({ profile }: { profile: TierProfile }) {
       <MouldRack />
       <Press />
       <Shelf />
+      <ShelfCoins onOpen={onOpenCast} />
       <Stream />
       <Sparks count={profile.sparks} />
       <Piece />

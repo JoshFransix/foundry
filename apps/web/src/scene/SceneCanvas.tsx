@@ -2,6 +2,7 @@
 
 import { PerformanceMonitor } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
+import { useRouter } from 'next/navigation'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { AgXToneMapping, PCFShadowMap } from 'three'
 import { desktopAssets, mobileAssets } from '@/loading/manifest'
@@ -29,6 +30,7 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
   const tier = useExperience((s) => s.tier) ?? 'lite'
   const coarse = useExperience((s) => s.coarsePointer)
   const profile = profileFor(tier, coarse)
+  const router = useRouter()
 
   useEffect(() => startDirector(), [])
 
@@ -69,7 +71,7 @@ export default function SceneCanvas({ studio }: SceneCanvasProps) {
         />
         <Atmosphere />
         <Suspense fallback={null}>
-          <Scene profile={profile} />
+          <Scene profile={profile} onOpenCast={(id) => router.push(`/casts/${id}`)} />
         </Suspense>
         <CameraRig followScroll={!studio} />
         <Post samples={profile.samples} shimmer={profile.shimmer} />

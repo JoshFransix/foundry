@@ -1,10 +1,10 @@
-import { BOARD, LIP, RAIL, shelves } from '@/shelf/slots'
-import { SHELF } from './layout'
+import { BOARD, DEPTH, LIP, RAIL, shelves } from '@/shelf/slots'
+import { ROOM, SHELF } from './layout'
 import { useMaterials } from './materials'
 
-const DEPTH = 0.42
 const HEIGHT = 3.05
 const POST = 0.05
+const LAMP = { y: 3.75, forward: 0.75 } as const
 
 export function Shelf() {
   const m = useMaterials()
@@ -43,6 +43,26 @@ export function Shelf() {
           </mesh>
         </group>
       ))}
+      <group name="Shelf_Lamp" position={[0, LAMP.y, LAMP.forward]}>
+        <mesh position-y={(ROOM.roof - LAMP.y) / 2} material={m.soot}>
+          <cylinderGeometry args={[0.006, 0.006, ROOM.roof - LAMP.y, 6]} />
+        </mesh>
+        <mesh material={m.iron}>
+          <coneGeometry args={[0.22, 0.18, 24, 1, true]} />
+        </mesh>
+        <mesh position-y={-0.06}>
+          <sphereGeometry args={[0.045, 16, 12]} />
+          <meshBasicMaterial color="#ffd9a0" toneMapped={false} />
+        </mesh>
+        <pointLight
+          name="Shelf_Light"
+          position-y={-0.12}
+          color="#ffb46e"
+          intensity={7}
+          distance={6}
+          decay={2}
+        />
+      </group>
       {posts.map(([x, z]) => (
         <mesh key={`${x}:${z}`} position={[x, HEIGHT / 2, z]} castShadow material={m.iron}>
           <boxGeometry args={[POST, HEIGHT, 0.04]} />

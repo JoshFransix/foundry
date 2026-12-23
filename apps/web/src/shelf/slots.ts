@@ -5,6 +5,7 @@ export const CAPACITY = 50
 /** How far a shelved coin leans back onto its rail, in radians. */
 export const LEAN = 0.12
 export const BOARD = 0.04
+export const DEPTH = 0.42
 export const RAIL = { height: 0.2, size: 0.016 } as const
 export const LIP = { height: 0.012, size: 0.01 } as const
 
@@ -47,7 +48,7 @@ export const slots: Pose[] = ROWS.flatMap((count, row) => {
   const step = (SHELF.to - SHELF.from - MARGIN * 2) / (count - 1)
   return Array.from({ length: count }, (_, i) => ({
     x: from + step * i,
-    y: tops[row] + above,
+    y: tops[row]! + above,
     z: centreZ,
     tilt: Math.PI / 2 - LEAN,
   }))
