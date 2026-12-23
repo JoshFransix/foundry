@@ -50,6 +50,8 @@ export function resetRig() {
   rig.landing = null
 }
 
+const LANDING_ARC = 0.35
+
 const copy = (to: Vector3, from: Point) => to.set(from.x, from.y, from.z)
 
 export function syncRig() {
@@ -83,6 +85,11 @@ export function syncRig() {
     const t = Math.min(s.position / val(s.pointer.length), 1)
     const k = t * t * t * (t * (t * 6 - 15) + 10)
     rig.piece.addScaledVector(rig.landing, k)
+    // Arc out toward the camera so it clears the coins already shelved.
+    rig.piece.z += LANDING_ARC * Math.sin(Math.PI * k)
+    // The camera travels with it, so the shot frames whichever slot the token owns.
+    rig.camera.position.addScaledVector(rig.landing, k)
+    rig.camera.target.addScaledVector(rig.landing, k)
     rig.lean = LEAN * k
     rig.heat = rig.landingHeat * (1 - k)
   }

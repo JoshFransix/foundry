@@ -58,8 +58,8 @@ export function Shelf() {
           name="Shelf_Light"
           position-y={-0.12}
           color="#ffb46e"
-          intensity={7}
-          distance={6}
+          intensity={11}
+          distance={8}
           decay={2}
         />
       </group>

@@ -53,7 +53,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": 1.9
+                    "value": 0.6
                   }
                 ]
               },
@@ -99,7 +99,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": 2.1
+                    "value": 2.05
                   }
                 ]
               },
@@ -145,7 +145,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": -0.9
+                    "value": -1.6
                   }
                 ]
               },
@@ -191,7 +191,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": -1
+                    "value": -1.95
                   }
                 ]
               },
@@ -237,7 +237,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": 1.35
+                    "value": 1.8
                   }
                 ]
               },
@@ -283,7 +283,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": -7.2
+                    "value": -7.1
                   }
                 ]
               },
@@ -329,7 +329,7 @@
                     "connectedRight": false,
                     "handles": [0.5, 1, 0.5, 0],
                     "type": "bezier",
-                    "value": 40
+                    "value": 42
                   }
                 ]
               }

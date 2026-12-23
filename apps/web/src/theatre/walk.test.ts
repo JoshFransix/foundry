@@ -15,8 +15,8 @@ describe('walk sheet', () => {
     expect(walkCamera.value.position).toEqual({ x: 2.4, y: 2.3, z: 4.2 })
 
     walkSheet.sequence.position = 10
-    expect(walkCamera.value.position).toEqual({ x: 1.9, y: 2.1, z: -0.9 })
-    expect(walkCamera.value.target).toEqual({ x: -1, y: 1.35, z: -7.2 })
+    expect(walkCamera.value.position).toEqual({ x: 0.6, y: 2.05, z: -1.6 })
+    expect(walkCamera.value.target).toEqual({ x: -1.95, y: 1.8, z: -7.1 })
   })
 
   it('eases between shots instead of jumping', async () => {
