@@ -116,3 +116,7 @@ Off until the toggle in the header. Every cue is synthesised with Web Audio (`sr
 
 - Ring and bust moulds: the contract draws them, but only the coin and key have a 3D piece (`src/scene/pieces.ts`). The panel keeps a mould closed until it is in `BUILT` (`src/cast/moulds.ts`), even if the contract opens it.
 - Scene geometry is built in code. `scripts/build-assets.mjs` is ready to take Blender exports (meshopt + KTX2) under the same names.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
