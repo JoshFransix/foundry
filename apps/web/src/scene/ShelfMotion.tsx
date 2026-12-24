@@ -1,10 +1,10 @@
 import { CuboidCollider, CylinderCollider, Physics, RigidBody } from '@react-three/rapier'
-import { type MouldId, mouldById } from '@foundry/chain'
+import type { MouldId } from '@foundry/chain'
 import { useCallback, useEffect } from 'react'
-import { BOARD, COIN, DEPTH, LIP, RAIL, shelves } from '@/shelf/slots'
+import { BOARD, DEPTH, LIP, RAIL, shelves } from '@/shelf/slots'
 import { type Motion, type ShelfCast, useShelf } from '@/shelf/store'
 import { SHELF } from './layout'
-import { pieceSpec, shelfPose } from './pieces'
+import { pieceSpec, shelfPose, THICKNESS } from './pieces'
 import { type PieceKit, PieceBody } from './ShelfCoin'
 
 const DROP_HEIGHT = 0.45
@@ -67,11 +67,12 @@ function useSettle(motion: Motion, ms: number) {
 }
 
 function Collider({ cast }: { cast: ShelfCast }) {
-  const mould = cast.mould as MouldId
-  if (mouldById(mould).key === 'coin') {
-    return <CylinderCollider args={[COIN.thickness / 2, COIN.radius]} />
-  }
-  return <CuboidCollider args={pieceSpec(mould).collider} />
+  const spec = pieceSpec(cast.mould as MouldId)
+  return spec.round ? (
+    <CylinderCollider args={[THICKNESS / 2, spec.reach]} />
+  ) : (
+    <CuboidCollider args={spec.collider} />
+  )
 }
 
 function Drop({ motion, kit }: { motion: Motion; kit: PieceKit }) {

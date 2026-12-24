@@ -11,7 +11,6 @@ import {
   useSwitchChain,
 } from 'wagmi'
 import type { CastState, FailReason } from '@/cast/machine'
-import { BUILT } from '@/cast/moulds'
 import { useCast } from '@/cast/useCast'
 import { castsDeployment, explorerTx, targetChain } from '@/web3/config'
 import styles from './cast-panel.module.css'
@@ -170,7 +169,7 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
   }
 
   const [mask, price] = settings ?? []
-  const ready = (m: Mould) => mask !== undefined && isOpen(mask, m.id) && BUILT.has(m.key)
+  const ready = (m: Mould) => mask !== undefined && isOpen(mask, m.id)
   const open = moulds.filter(ready)
   const selected = choice ?? open[0]?.id ?? null
   const already = selected !== null && cast?.[selected] === true

@@ -1,4 +1,4 @@
-import { type MouldId, type MouldKey, moulds } from '@foundry/chain'
+import { type MouldId, mouldById, moulds } from '@foundry/chain'
 import { useEffect, useMemo } from 'react'
 import { RACK } from './layout'
 import { type FoundryMaterials, useMaterials } from './materials'
@@ -50,7 +50,7 @@ export function MouldRack() {
             <boxGeometry args={[BLOCK.w, BLOCK.h, BLOCK.w]} />
           </mesh>
           <group name={`Mould_${mould.label}_Cavity`} position-y={BLOCK.h / 2 + 0.002}>
-            <Cavity shape={mould.key} m={m} />
+            <Cavity mould={mould.id} m={m} />
           </group>
         </group>
       ))}
@@ -58,36 +58,24 @@ export function MouldRack() {
   )
 }
 
-function Cavity({ shape, m }: { shape: MouldKey; m: FoundryMaterials }) {
-  switch (shape) {
-    case 'coin':
-      return (
-        <mesh material={m.soot}>
-          <cylinderGeometry args={[0.16, 0.16, 0.004, 40]} />
-        </mesh>
-      )
-    case 'ring':
-      return (
-        <mesh rotation-x={-Math.PI / 2} material={m.soot}>
-          <ringGeometry args={[0.08, 0.14, 40]} />
-        </mesh>
-      )
-    case 'key':
-      return <KeyCavity m={m} />
-    case 'bust':
-      return (
-        <mesh scale={[1, 0.08, 1.25]} material={m.soot}>
-          <sphereGeometry args={[0.13, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        </mesh>
-      )
+function Cavity({ mould, m }: { mould: MouldId; m: FoundryMaterials }) {
+  if (mouldById(mould).key === 'coin') {
+    return (
+      <mesh material={m.soot}>
+        <cylinderGeometry args={[0.16, 0.16, 0.004, 40]} />
+      </mesh>
+    )
   }
+  return <PieceCavity mould={mould} m={m} />
 }
 
-const KEY: MouldId = 2
-
-/** The same outline the key is cast in, pressed into the sand. */
-function KeyCavity({ m }: { m: FoundryMaterials }) {
-  const face = useMemo(() => createPieceGeometry(KEY).face, [])
+/** The same outline the piece is cast in, pressed into the sand. */
+function PieceCavity({ mould, m }: { mould: MouldId; m: FoundryMaterials }) {
+  const face = useMemo(() => {
+    const { body, face } = createPieceGeometry(mould)
+    body.dispose()
+    return face
+  }, [mould])
   useEffect(() => () => face.dispose(), [face])
   return <mesh geometry={face} material={m.soot} />
 }
