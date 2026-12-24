@@ -4,16 +4,19 @@ import { useFrame } from '@react-three/fiber'
 import { createContext, type ReactNode, useContext, useEffect, useMemo } from 'react'
 import { DoubleSide, MeshBasicMaterial, MeshStandardMaterial } from 'three'
 import { createMolten } from './shaders/molten'
+import { addEdgeWear } from './shaders/wear'
 
 function createMaterials() {
   return {
     brick: new MeshStandardMaterial({ name: 'M_Brick', color: '#6a4532', roughness: 0.92 }),
-    iron: new MeshStandardMaterial({
-      name: 'M_Iron',
-      color: '#4a443d',
-      roughness: 0.48,
-      metalness: 0.55,
-    }),
+    iron: addEdgeWear(
+      new MeshStandardMaterial({
+        name: 'M_Iron',
+        color: '#4a443d',
+        roughness: 0.48,
+        metalness: 0.55,
+      }),
+    ),
     soot: new MeshStandardMaterial({ name: 'M_Soot', color: '#2a231d', roughness: 0.88 }),
     sand: new MeshStandardMaterial({ name: 'M_Sand', color: '#8a6e50', roughness: 1 }),
     bronze: new MeshStandardMaterial({
