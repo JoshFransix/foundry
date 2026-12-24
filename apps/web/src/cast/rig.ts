@@ -34,6 +34,8 @@ export const rig = {
   landing: null as Vector3 | null,
   /** Heat the piece had when it left the press; it cools to nothing on the way to the shelf. */
   landingHeat: 0,
+  /** Where the camera was when the crack began, relative to the Crack sheet's first frame. */
+  crackFrom: null as { position: Vector3; target: Vector3; fov: number } | null,
 }
 
 export function resetRig() {
@@ -48,9 +50,13 @@ export function resetRig() {
   rig.turn = 0
   rig.lean = 0
   rig.landing = null
+  rig.crackFrom = null
 }
 
 const LANDING_ARC = 0.35
+const CRACK_BLEND = 1.2
+
+const smootherstep = (t: number) => t * t * t * (t * (t * 6 - 15) + 10)
 
 const copy = (to: Vector3, from: Point) => to.set(from.x, from.y, from.z)
 
@@ -83,7 +89,7 @@ export function syncRig() {
   if (rig.current === 'shelve' && rig.landing) {
     const s = castSheets.shelve.sheet.sequence
     const t = Math.min(s.position / val(s.pointer.length), 1)
-    const k = t * t * t * (t * (t * 6 - 15) + 10)
+    const k = smootherstep(t)
     rig.piece.addScaledVector(rig.landing, k)
     // Arc out toward the camera so it clears the coins already shelved.
     rig.piece.z += LANDING_ARC * Math.sin(Math.PI * k)
@@ -92,5 +98,14 @@ export function syncRig() {
     rig.camera.target.addScaledVector(rig.landing, k)
     rig.lean = LEAN * k
     rig.heat = rig.landingHeat * (1 - k)
+  }
+
+  if (rig.current === 'crack' && rig.crackFrom) {
+    // A failure can land at any point in the pour or cooling, so ease from wherever the camera is.
+    const s = castSheets.crack.sheet.sequence
+    const k = 1 - smootherstep(Math.min(s.position / CRACK_BLEND, 1))
+    rig.camera.position.addScaledVector(rig.crackFrom.position, k)
+    rig.camera.target.addScaledVector(rig.crackFrom.target, k)
+    rig.camera.fov += rig.crackFrom.fov * k
   }
 }

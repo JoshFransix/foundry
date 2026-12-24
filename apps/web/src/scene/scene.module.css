@@ -5,9 +5,12 @@
 }
 
 @media (max-width: 47.99rem) {
+  /* Above the story on phones, so a cast in progress stays in view while the panel is open. */
   .layer {
     inset: var(--header-h) 0 auto;
+    z-index: 2;
     height: var(--stage-h);
+    border-bottom: 1px solid var(--rule);
   }
 }
 

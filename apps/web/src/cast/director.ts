@@ -3,7 +3,14 @@ import { Vector3 } from 'three'
 import { slotOf, slots } from '@/shelf/slots'
 import { useShelf } from '@/shelf/store'
 import { play as cue } from '@/sound/sound'
-import { castSheets, type CastSheetKey, POUR_RAISED, shelve, STAMP_HIT } from '@/theatre/cast'
+import {
+  castSheets,
+  type CastSheetKey,
+  crack,
+  POUR_RAISED,
+  shelve,
+  STAMP_HIT,
+} from '@/theatre/cast'
 import type { CastState } from './machine'
 import { resetRig, rig, syncRig } from './rig'
 import { useCastStore } from './store'
@@ -22,6 +29,19 @@ function shelveEnd(): Vector3 {
   const { x, y, z } = shelve.piece.value.position
   s.position = keep
   return new Vector3(x, y, z)
+}
+
+function crackFrom(): NonNullable<typeof rig.crackFrom> {
+  const s = sequence('crack')
+  const keep = s.position
+  s.position = 0
+  const { position, target, fov } = crack.camera.value
+  s.position = keep
+  return {
+    position: rig.camera.position.clone().sub(new Vector3(position.x, position.y, position.z)),
+    target: rig.camera.target.clone().sub(new Vector3(target.x, target.y, target.z)),
+    fov: rig.camera.fov - fov,
+  }
 }
 
 /**
@@ -115,6 +135,7 @@ export function startDirector(): () => void {
     } else if (state.status === 'failed' && prev.status === 'pending') {
       sequence('cool').pause()
       enqueue(id, async () => {
+        rig.crackFrom = crackFrom()
         void cue('crack')
         await playSheet('crack', 0, length('crack'))
       })

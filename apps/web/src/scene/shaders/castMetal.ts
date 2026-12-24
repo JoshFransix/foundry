@@ -50,15 +50,17 @@ export function createCastMetal(): CastMetalMaterial {
         vec2 castUv = vCastPos.xz * 26.0 + vCastPos.y * 9.0;
         float castNoise = fbm(castUv + uTime * 0.04);
         float crust = smoothstep(castNoise - 0.12, castNoise + 0.12, 1.15 - uHeat * 1.2);
-        float crackEdge = 1.0 - smoothstep(0.0, 0.06, voronoiEdge(vCastPos.xz * 18.0));
-        diffuseColor.rgb *= mix(0.22, 1.0, crust) * (1.0 - 0.55 * uCrack);`,
+        // Seams widen as the crack opens; at zero they have no width at all.
+        float crackEdge = step(0.001, uCrack)
+          * (1.0 - smoothstep(0.0, 0.002 + 0.07 * uCrack, voronoiEdge(vCastPos.xz * 9.0)));
+        diffuseColor.rgb *= mix(0.22, 1.0, crust) * (1.0 - 0.25 * uCrack) * (1.0 - 0.85 * crackEdge);`,
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
         float castKelvin = heatToKelvin(uHeat) * mix(1.0, 0.86, crust);
         totalEmissiveRadiance += blackbody(castKelvin) * (1.0 - crust * 0.92) * 2.2;
-        totalEmissiveRadiance += blackbody(1350.0) * crackEdge * sin(3.14159 * uCrack) * 3.0;`,
+        totalEmissiveRadiance += blackbody(mix(1000.0, 1450.0, uHeat)) * crackEdge * uHeat * 3.0;`,
       )
   }
   return material

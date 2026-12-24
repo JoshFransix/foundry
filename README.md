@@ -100,7 +100,7 @@ The tier is chosen once from device signals (`src/tier/tier.ts`):
 
 - **Full:** shadows, MSAA, heat shimmer, 260 sparks. Drops to Lite if the frame rate stays under 50.
 - **Lite:** touch devices and modest hardware. No shadows or shimmer, fewer sparks, lower pixel ratio.
-- **Still:** reduced motion, no WebGL2, or very low memory. No canvas; one pre-rendered frame per chapter from `public/stills`.
+- **Still:** reduced motion, no WebGL2, or very low memory. No canvas; one pre-rendered frame per chapter from `public/stills`. They show the shelf as it was when rendered: with a production build running and pointed at the indexer, `pnpm --filter @foundry/web stills [url]` renders them again.
 
 Measured on the shipped build: about 280 KB of gzipped JS on the first load of `/`. The physics engine loads only while a coin is moving. A frame peaks around 330 draw calls and 18k triangles on Full; a full shelf adds about 100 draws.
 
@@ -112,5 +112,3 @@ Off until the toggle in the header. Every cue is synthesised with Web Audio (`sr
 
 - Ring, key and bust moulds: the rack shows them and the contract can open them, but only the coin has a model and stamp.
 - Scene geometry is built in code. `scripts/build-assets.mjs` is ready to take Blender exports (meshopt + KTX2) under the same names.
-- `public/stills` shows the shelf as it was when the frames were rendered. Re-render them from the Full tier as the shelf fills.
-- Rejected and cracked transactions are tested in the state machine but haven't had a visual pass on a phone.

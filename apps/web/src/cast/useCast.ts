@@ -5,12 +5,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { useCallback } from 'react'
 import { parseEventLogs } from 'viem'
 import { useConfig } from 'wagmi'
-import {
-  getAccount,
-  simulateContract,
-  waitForTransactionReceipt,
-  writeContract,
-} from 'wagmi/actions'
+import { getAccount, getPublicClient, simulateContract, writeContract } from 'wagmi/actions'
 import { castsDeployment } from '@/web3/config'
 import { classifyError } from './machine'
 import { useCastStore } from './store'
@@ -40,7 +35,8 @@ export function useCast() {
         const hash = await writeContract(config, request)
         dispatch({ type: 'signed', hash })
 
-        const receipt = await waitForTransactionReceipt(config, { hash })
+        // wagmi's receipt action throws a bare Error on revert; viem's returns the receipt.
+        const receipt = await getPublicClient(config).waitForTransactionReceipt({ hash })
         if (receipt.status !== 'success') {
           dispatch({ type: 'failed', reason: 'reverted' })
           return

@@ -28,6 +28,8 @@
 @media (max-width: 47.99rem) {
   .stills {
     inset: var(--header-h) 0 auto;
+    z-index: 2;
     height: var(--stage-h);
+    border-bottom: 1px solid var(--rule);
   }
 }
