@@ -1,9 +1,11 @@
 import { CuboidCollider, CylinderCollider, Physics, RigidBody } from '@react-three/rapier'
+import { type MouldId, mouldById } from '@foundry/chain'
 import { useCallback, useEffect } from 'react'
-import { BOARD, COIN, DEPTH, LIP, RAIL, shelves, slotOf, slots } from '@/shelf/slots'
-import { type Motion, useShelf } from '@/shelf/store'
+import { BOARD, COIN, DEPTH, LIP, RAIL, shelves } from '@/shelf/slots'
+import { type Motion, type ShelfCast, useShelf } from '@/shelf/store'
 import { SHELF } from './layout'
-import { CoinBody, type CoinKit } from './ShelfCoin'
+import { pieceSpec, shelfPose } from './pieces'
+import { type PieceKit, PieceBody } from './ShelfCoin'
 
 const DROP_HEIGHT = 0.45
 const DROP_TIMEOUT = 4000
@@ -11,7 +13,7 @@ const EVICT_TIMEOUT = 3500
 
 interface ShelfMotionProps {
   motions: Motion[]
-  kit: CoinKit
+  kit: PieceKit
 }
 
 export default function ShelfMotion({ motions, kit }: ShelfMotionProps) {
@@ -64,8 +66,16 @@ function useSettle(motion: Motion, ms: number) {
   return settle
 }
 
-function Drop({ motion, kit }: { motion: Motion; kit: CoinKit }) {
-  const pose = slots[slotOf(motion.cast.tokenId)]!
+function Collider({ cast }: { cast: ShelfCast }) {
+  const mould = cast.mould as MouldId
+  if (mouldById(mould).key === 'coin') {
+    return <CylinderCollider args={[COIN.thickness / 2, COIN.radius]} />
+  }
+  return <CuboidCollider args={pieceSpec(mould).collider} />
+}
+
+function Drop({ motion, kit }: { motion: Motion; kit: PieceKit }) {
+  const pose = shelfPose(motion.cast.tokenId, motion.cast.mould as MouldId)
   const settle = useSettle(motion, DROP_TIMEOUT)
   return (
     <RigidBody
@@ -77,14 +87,14 @@ function Drop({ motion, kit }: { motion: Motion; kit: CoinKit }) {
       friction={0.9}
       onSleep={settle}
     >
-      <CylinderCollider args={[COIN.thickness / 2, COIN.radius]} />
-      <CoinBody cast={motion.cast} kit={kit} />
+      <Collider cast={motion.cast} />
+      <PieceBody cast={motion.cast} kit={kit} />
     </RigidBody>
   )
 }
 
-function Evict({ motion, kit }: { motion: Motion; kit: CoinKit }) {
-  const pose = slots[slotOf(motion.cast.tokenId)]!
+function Evict({ motion, kit }: { motion: Motion; kit: PieceKit }) {
+  const pose = shelfPose(motion.cast.tokenId, motion.cast.mould as MouldId)
   useSettle(motion, EVICT_TIMEOUT)
   return (
     <RigidBody
@@ -96,8 +106,8 @@ function Evict({ motion, kit }: { motion: Motion; kit: CoinKit }) {
       restitution={0.3}
       friction={0.6}
     >
-      <CylinderCollider args={[COIN.thickness / 2, COIN.radius]} />
-      <CoinBody cast={motion.cast} kit={kit} />
+      <Collider cast={motion.cast} />
+      <PieceBody cast={motion.cast} kit={kit} />
     </RigidBody>
   )
 }

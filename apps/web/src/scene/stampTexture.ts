@@ -1,43 +1,78 @@
-import { ADVANCE, glyphPath, shortAddress, stampText, textWidth } from '@foundry/chain'
+import {
+  ADVANCE,
+  CELL_HEIGHT,
+  glyphPath,
+  type MouldId,
+  mouldById,
+  shortAddress,
+  stampText,
+  textWidth,
+} from '@foundry/chain'
 import { CanvasTexture } from 'three'
 import type { Address } from 'viem'
+import { pieceSpec } from './pieces'
 
 const SIZE = 512
-// The coin in the on-chain SVG is a 200 radius circle centred on (300, 290); the texture covers it.
-const COIN = { x: 300, y: 290, r: 200 }
-const LINES = [
-  { scale: 6, y: 200 },
-  { scale: 2, y: 300 },
-]
+
+interface Line {
+  text: string
+  /** Centre of the line in SVG units. */
+  x: number
+  y: number
+  scale: number
+  /** Quarter turns clockwise; 1 runs the line down the piece. */
+  turn?: number
+}
+
+function linesFor(mould: MouldId, tokenId: bigint, caster: Address): Line[] {
+  const id = stampText(tokenId)
+  const address = shortAddress(caster)
+  if (mouldById(mould).key === 'key') {
+    // The number sits on the bow above the hole, the address runs down the shaft.
+    return [
+      { text: id, x: 300, y: 100, scale: Math.min(2, 76 / textWidth(id.length)) },
+      { text: address, x: 300, y: 295, scale: 1.5, turn: 1 },
+    ]
+  }
+  // Same layout as CastArt.sol draws on the coin.
+  return [
+    { text: id, x: 300, y: 200 + (CELL_HEIGHT * 6) / 2, scale: 6 },
+    { text: address, x: 300, y: 300 + CELL_HEIGHT, scale: 2 },
+  ]
+}
 
 /**
- * Same strokes as CastArt.sol draws for a coin, in white so the texture can serve as an alpha map
- * for the stamped ink.
+ * The stamp strokes in white over the piece's art box, so the texture can serve as an alpha map for
+ * the stamped ink.
  */
-export function createStampTexture(tokenId: bigint, caster: Address, size = SIZE): CanvasTexture {
+export function createStampTexture(
+  tokenId: bigint,
+  caster: Address,
+  mould: MouldId,
+  size = SIZE,
+): CanvasTexture {
+  const { art } = pieceSpec(mould)
+  const k = size / Math.max(art.width, art.height)
   const canvas = document.createElement('canvas')
-  canvas.width = size
-  canvas.height = size
+  canvas.width = Math.round(art.width * k)
+  canvas.height = Math.round(art.height * k)
   const ctx = canvas.getContext('2d')!
-  const k = size / (COIN.r * 2)
 
   ctx.strokeStyle = '#fff'
   ctx.lineCap = 'round'
   ctx.lineJoin = 'round'
   ctx.lineWidth = 1.2
 
-  const texts = [stampText(tokenId), shortAddress(caster)]
-  texts.forEach((text, i) => {
-    const { scale, y } = LINES[i]!
-    const x = COIN.x - (textWidth(text.length) * scale) / 2
+  for (const { text, x, y, scale, turn = 0 } of linesFor(mould, tokenId, caster)) {
     for (let c = 0; c < text.length; c++) {
-      ctx.setTransform(k, 0, 0, k, -(COIN.x - COIN.r) * k, -(COIN.y - COIN.r) * k)
+      ctx.setTransform(k, 0, 0, k, -art.x * k, -art.y * k)
       ctx.translate(x, y)
+      ctx.rotate((turn * Math.PI) / 2)
       ctx.scale(scale, scale)
-      ctx.translate(c * ADVANCE, 0)
+      ctx.translate(-textWidth(text.length) / 2 + c * ADVANCE, -CELL_HEIGHT / 2)
       ctx.stroke(new Path2D(glyphPath(text[c]!)))
     }
-  })
+  }
 
   const texture = new CanvasTexture(canvas)
   texture.anisotropy = 4

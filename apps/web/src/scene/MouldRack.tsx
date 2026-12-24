@@ -1,6 +1,8 @@
-import { type MouldKey, moulds } from '@foundry/chain'
+import { type MouldId, type MouldKey, moulds } from '@foundry/chain'
+import { useEffect, useMemo } from 'react'
 import { RACK } from './layout'
 import { type FoundryMaterials, useMaterials } from './materials'
+import { createPieceGeometry } from './pieces'
 
 const BOARDS = [0.45, RACK.shelfY, 1.85]
 const DEPTH = 0.75
@@ -71,16 +73,7 @@ function Cavity({ shape, m }: { shape: MouldKey; m: FoundryMaterials }) {
         </mesh>
       )
     case 'key':
-      return (
-        <group rotation-x={-Math.PI / 2}>
-          <mesh position-y={0.1} material={m.soot}>
-            <ringGeometry args={[0.025, 0.06, 28]} />
-          </mesh>
-          <mesh position-y={-0.04} material={m.soot}>
-            <planeGeometry args={[0.035, 0.22]} />
-          </mesh>
-        </group>
-      )
+      return <KeyCavity m={m} />
     case 'bust':
       return (
         <mesh scale={[1, 0.08, 1.25]} material={m.soot}>
@@ -88,4 +81,13 @@ function Cavity({ shape, m }: { shape: MouldKey; m: FoundryMaterials }) {
         </mesh>
       )
   }
+}
+
+const KEY: MouldId = 2
+
+/** The same outline the key is cast in, pressed into the sand. */
+function KeyCavity({ m }: { m: FoundryMaterials }) {
+  const face = useMemo(() => createPieceGeometry(KEY).face, [])
+  useEffect(() => () => face.dispose(), [face])
+  return <mesh geometry={face} material={m.soot} />
 }

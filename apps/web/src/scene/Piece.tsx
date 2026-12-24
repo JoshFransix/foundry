@@ -1,15 +1,16 @@
+import type { MouldId } from '@foundry/chain'
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { type Group, type Mesh, MeshStandardMaterial } from 'three'
 import { rig } from '@/cast/rig'
 import { useCastStore } from '@/cast/store'
+import { createPieceGeometry, THICKNESS } from './pieces'
 import { createCastMetal } from './shaders/castMetal'
 import { createStampTexture } from './stampTexture'
 
-const RADIUS = 0.16
-const HEIGHT = 0.03
+const COIN: MouldId = 1
 
-/** The coin being cast. It fills the flask, cools, takes the stamp and rides out to the shelf. */
+/** The piece being cast. It fills the flask, cools, takes the stamp and rides out to the shelf. */
 export function Piece() {
   const group = useRef<Group>(null)
   const body = useRef<Mesh>(null)
@@ -32,17 +33,30 @@ export function Piece() {
 
   const tokenId = useCastStore((s) => (s.state.status === 'confirmed' ? s.state.tokenId : null))
   const caster = useCastStore((s) => s.caster)
+  const active = useCastStore((s) => (s.state.status === 'idle' ? null : s.state.mould))
+  // Keeps the last mould after the cast settles, so the piece doesn't change shape as it hands over.
+  const [mould, setMould] = useState<MouldId>(COIN)
+  if (active !== null && active !== mould) setMould(active)
+
+  const geometry = useMemo(() => createPieceGeometry(mould), [mould])
+  useEffect(
+    () => () => {
+      geometry.body.dispose()
+      geometry.face.dispose()
+    },
+    [geometry],
+  )
 
   useEffect(() => {
     if (tokenId === null || !caster) return
-    const texture = createStampTexture(tokenId, caster)
+    const texture = createStampTexture(tokenId, caster, mould)
     ink.alphaMap = texture
     ink.needsUpdate = true
     return () => {
       ink.alphaMap = null
       texture.dispose()
     }
-  }, [tokenId, caster, ink])
+  }, [tokenId, caster, mould, ink])
 
   useEffect(
     () => () => {
@@ -59,7 +73,7 @@ export function Piece() {
     g.visible = fill > 0.001
     if (!g.visible) return
     g.position.copy(rig.piece)
-    g.position.y -= (HEIGHT / 2) * (1 - fill)
+    g.position.y -= (THICKNESS / 2) * (1 - fill)
     g.rotation.x = rig.turn * (Math.PI / 2) - rig.lean
     body.current.scale.y = Math.max(fill, 0.02)
 
@@ -72,17 +86,13 @@ export function Piece() {
 
   return (
     <group ref={group} name="Cast_Piece" visible={false}>
-      <mesh ref={body} castShadow material={metal}>
-        <cylinderGeometry args={[RADIUS, RADIUS, HEIGHT, 48]} />
-      </mesh>
+      <mesh ref={body} castShadow geometry={geometry.body} material={metal} />
       <mesh
         name="Cast_Stamp"
-        position-y={HEIGHT / 2 + 0.0005}
-        rotation-x={-Math.PI / 2}
+        position-y={THICKNESS / 2 + 0.0005}
+        geometry={geometry.face}
         material={ink}
-      >
-        <circleGeometry args={[RADIUS, 48]} />
-      </mesh>
+      />
     </group>
   )
 }

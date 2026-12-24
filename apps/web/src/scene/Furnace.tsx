@@ -1,7 +1,9 @@
+import { RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import type { PointLight } from 'three'
 import { walkFurnace } from '@/theatre/walk'
+import { around, type Point, Studs } from './details'
 import { FURNACE, ROOM } from './layout'
 import { useMaterials } from './materials'
 
@@ -24,6 +26,20 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
   const flueBase = drumTop + HOOD
   const flueLength = ROOM.roof + 1 - flueBase
   const mouthZ = r + 0.06
+  const rivets = useMemo(() => BANDS.flatMap((y) => around(r * 1.03 + 0.04, y, 36)), [r])
+  const frameBolts = useMemo<Point[]>(() => {
+    const x = MOUTH.width / 2 + 0.07
+    const y = MOUTH.height / 2 + 0.07
+    return [
+      [-x, -y, 0.095],
+      [x, -y, 0.095],
+      [-x, y, 0.095],
+      [x, y, 0.095],
+      [-x, 0, 0.095],
+      [x, 0, 0.095],
+      [0, y, 0.095],
+    ]
+  }, [])
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
@@ -39,9 +55,15 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
   return (
     <group name="Furnace" position={[FURNACE.x, 0, FURNACE.z]}>
       <group name="Furnace_Housing">
-        <mesh position-y={PLINTH / 2} castShadow receiveShadow material={m.brick}>
-          <boxGeometry args={[r * 2 + 0.6, PLINTH, r * 2 + 0.6]} />
-        </mesh>
+        <RoundedBox
+          args={[r * 2 + 0.6, PLINTH, r * 2 + 0.6]}
+          radius={0.04}
+          smoothness={2}
+          position-y={PLINTH / 2}
+          castShadow
+          receiveShadow
+          material={m.brick}
+        />
         <mesh position-y={PLINTH + DRUM / 2} castShadow receiveShadow material={m.brick}>
           <cylinderGeometry args={[r, r * 1.04, DRUM, 40]} />
         </mesh>
@@ -50,12 +72,21 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
             <torusGeometry args={[r * 1.03, 0.045, 8, 48]} />
           </mesh>
         ))}
+        <Studs points={rivets} material={m.iron} size={0.02} facing="radial" />
+        <mesh position-y={drumTop} rotation-x={Math.PI / 2} castShadow material={m.iron}>
+          <torusGeometry args={[r * 1.06, 0.035, 8, 48]} />
+        </mesh>
         <mesh position-y={drumTop + HOOD / 2} castShadow material={m.iron}>
           <cylinderGeometry args={[0.42, r * 1.06, HOOD, 40]} />
         </mesh>
         <mesh position-y={flueBase + flueLength / 2} castShadow material={m.iron}>
           <cylinderGeometry args={[0.36, 0.38, flueLength, 24]} />
         </mesh>
+        {[0.7, 2.1].map((y) => (
+          <mesh key={y} position-y={flueBase + y} rotation-x={Math.PI / 2} material={m.iron}>
+            <torusGeometry args={[0.385, 0.028, 6, 32]} />
+          </mesh>
+        ))}
       </group>
 
       <group position={[0, FURNACE.mouthY, mouthZ]}>
@@ -63,26 +94,45 @@ export function Furnace({ shadows, shadowMapSize }: FurnaceProps) {
           <planeGeometry args={[MOUTH.width, MOUTH.height]} />
         </mesh>
         {[-1, 1].map((side) => (
-          <mesh
+          <RoundedBox
             key={`v${side}`}
+            args={[0.14, MOUTH.height + 0.28, 0.12]}
+            radius={0.02}
+            smoothness={2}
             position={[side * (MOUTH.width / 2 + 0.07), 0, 0.03]}
             material={m.iron}
-          >
-            <boxGeometry args={[0.14, MOUTH.height + 0.28, 0.12]} />
-          </mesh>
+          />
         ))}
         {[-1, 1].map((side) => (
-          <mesh
+          <RoundedBox
             key={`h${side}`}
+            args={[MOUTH.width + 0.28, 0.14, 0.12]}
+            radius={0.02}
+            smoothness={2}
             position={[0, side * (MOUTH.height / 2 + 0.07), 0.03]}
             material={m.iron}
+          />
+        ))}
+        <Studs points={frameBolts} material={m.iron} kind="bolt" size={0.022} facing="z" />
+        <RoundedBox
+          name="Furnace_Sill"
+          args={[MOUTH.width + 0.5, 0.06, 0.45]}
+          radius={0.015}
+          smoothness={2}
+          position={[0, -MOUTH.height / 2 - 0.2, 0.2]}
+          material={m.iron}
+        />
+        {[-1, 1].map((side) => (
+          <mesh
+            key={`b${side}`}
+            name="Furnace_Sill_Bracket"
+            position={[side * (MOUTH.width / 2 + 0.1), -MOUTH.height / 2 - 0.3, 0.12]}
+            rotation-x={Math.PI / 4}
+            material={m.iron}
           >
-            <boxGeometry args={[MOUTH.width + 0.28, 0.14, 0.12]} />
+            <boxGeometry args={[0.04, 0.2, 0.04]} />
           </mesh>
         ))}
-        <mesh name="Furnace_Sill" position={[0, -MOUTH.height / 2 - 0.2, 0.2]} material={m.iron}>
-          <boxGeometry args={[MOUTH.width + 0.5, 0.06, 0.45]} />
-        </mesh>
       </group>
 
       <pointLight

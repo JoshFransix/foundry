@@ -1,50 +1,51 @@
+import type { MouldId } from '@foundry/chain'
 import { useEffect, useMemo } from 'react'
-import {
-  type BufferGeometry,
-  CircleGeometry,
-  CylinderGeometry,
-  type Material,
-  MeshStandardMaterial,
-} from 'three'
-import { COIN } from '@/shelf/slots'
+import { type BufferGeometry, type Material, MeshStandardMaterial } from 'three'
 import type { ShelfCast } from '@/shelf/store'
+import { createPieceGeometry, THICKNESS } from './pieces'
 import { createCastMetal } from './shaders/castMetal'
 import { createStampTexture } from './stampTexture'
 
 const STAMP_SIZE = 128
 
-export interface CoinKit {
-  body: BufferGeometry
-  face: BufferGeometry
+export interface PieceKit {
+  geometry: (mould: MouldId) => { body: BufferGeometry; face: BufferGeometry }
   metal: Material
 }
 
-/** Geometry and cold metal shared by every coin on the shelf. */
-export function useCoinKit(): CoinKit {
-  const kit = useMemo(() => {
+/** Cold metal shared by every piece on the shelf, and one set of geometry per mould. */
+export function usePieceKit(): PieceKit {
+  const { kit, dispose } = useMemo(() => {
     const metal = createCastMetal()
     metal.userData.uniforms.uHeat.value = 0
-    return {
-      body: new CylinderGeometry(COIN.radius, COIN.radius, COIN.thickness, 40),
-      face: new CircleGeometry(COIN.radius, 40),
-      metal,
+    const cache = new Map<MouldId, { body: BufferGeometry; face: BufferGeometry }>()
+    const geometry = (mould: MouldId) => {
+      let entry = cache.get(mould)
+      if (!entry) {
+        entry = createPieceGeometry(mould)
+        cache.set(mould, entry)
+      }
+      return entry
     }
+    const dispose = () => {
+      for (const { body, face } of cache.values()) {
+        body.dispose()
+        face.dispose()
+      }
+      metal.dispose()
+    }
+    return { kit: { geometry, metal }, dispose }
   }, [])
-  useEffect(
-    () => () => {
-      kit.body.dispose()
-      kit.face.dispose()
-      kit.metal.dispose()
-    },
-    [kit],
-  )
+  useEffect(() => dispose, [dispose])
   return kit
 }
 
-/** One cold coin with its stamp, in coin space: stamped face up, centred on the origin. */
-export function CoinBody({ cast, kit }: { cast: ShelfCast; kit: CoinKit }) {
+/** One cold piece with its stamp, in piece space: stamped face up, centred on the origin. */
+export function PieceBody({ cast, kit }: { cast: ShelfCast; kit: PieceKit }) {
+  const mould = cast.mould as MouldId
+  const { body, face } = kit.geometry(mould)
   const ink = useMemo(() => {
-    const alphaMap = createStampTexture(cast.tokenId, cast.caster, STAMP_SIZE)
+    const alphaMap = createStampTexture(cast.tokenId, cast.caster, mould, STAMP_SIZE)
     return new MeshStandardMaterial({
       name: 'M_Stamp_Ink',
       color: '#3b2413',
@@ -56,7 +57,7 @@ export function CoinBody({ cast, kit }: { cast: ShelfCast; kit: CoinKit }) {
       polygonOffset: true,
       polygonOffsetFactor: -2,
     })
-  }, [cast.tokenId, cast.caster])
+  }, [cast.tokenId, cast.caster, mould])
 
   useEffect(
     () => () => {
@@ -68,13 +69,8 @@ export function CoinBody({ cast, kit }: { cast: ShelfCast; kit: CoinKit }) {
 
   return (
     <>
-      <mesh geometry={kit.body} material={kit.metal} castShadow />
-      <mesh
-        geometry={kit.face}
-        material={ink}
-        position-y={COIN.thickness / 2 + 0.0005}
-        rotation-x={-Math.PI / 2}
-      />
+      <mesh geometry={body} material={kit.metal} castShadow />
+      <mesh geometry={face} material={ink} position-y={THICKNESS / 2 + 0.0005} />
     </>
   )
 }

@@ -73,7 +73,11 @@ forge test
 forge script script/Deploy.s.sol --rpc-url base_sepolia --account <keystore> --broadcast --verify
 ```
 
-The deploy script refuses any chain other than Base Sepolia and anvil. `ACTIVE_MOULDS` is a bitmask; `2` opens the coin only.
+The deploy script refuses any chain other than Base Sepolia and anvil. `ACTIVE_MOULDS` is a bitmask (ring 1, coin 2, key 4, bust 8); `2` opens the coin only. To change it on a live contract:
+
+```sh
+cast send <casts address> "setActiveMoulds(uint8)" 6 --account <keystore> --rpc-url base_sepolia
+```
 
 ### Checks
 
@@ -110,5 +114,5 @@ Off until the toggle in the header. Every cue is synthesised with Web Audio (`sr
 
 ## Not done yet
 
-- Ring, key and bust moulds: the rack shows them and the contract can open them, but only the coin has a model and stamp.
+- Ring and bust moulds: the contract draws them, but only the coin and key have a 3D piece (`src/scene/pieces.ts`). The panel keeps a mould closed until it is in `BUILT` (`src/cast/moulds.ts`), even if the contract opens it.
 - Scene geometry is built in code. `scripts/build-assets.mjs` is ready to take Blender exports (meshopt + KTX2) under the same names.

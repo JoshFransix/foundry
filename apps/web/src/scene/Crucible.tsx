@@ -35,6 +35,8 @@ export function lipAt(tilt: number, out = new Vector3()): Vector3 {
   )
 }
 const SPOKES = [0, 1, 2, 3, 4, 5].map((i) => (i * Math.PI) / 3)
+const BAND_Y = -0.05
+const bandRadius = 0.26 + ((BAND_Y + 0.26) / 0.38) * 0.04
 
 export function Crucible() {
   const m = useMaterials()
@@ -61,12 +63,31 @@ export function Crucible() {
           <mesh position-y={0.03} castShadow receiveShadow material={m.iron}>
             <boxGeometry args={[0.7, 0.06, 0.16]} />
           </mesh>
+          <mesh name="Crucible_Bearing" position-y={axleY} castShadow material={m.iron}>
+            <boxGeometry args={[0.16, 0.14, 0.11]} />
+          </mesh>
+          {[-0.22, 0.22].map((x) => (
+            <mesh key={x} position={[x, 0.075, 0]} material={m.iron}>
+              <cylinderGeometry args={[0.025, 0.025, 0.03, 6]} />
+            </mesh>
+          ))}
         </group>
       ))}
 
       <group name="Crucible_Wheel" position={[0, axleY, -SPAN - 0.14]}>
         <mesh castShadow material={m.iron}>
           <torusGeometry args={[0.2, 0.018, 8, 32]} />
+        </mesh>
+        <mesh rotation-x={Math.PI / 2} material={m.iron}>
+          <cylinderGeometry args={[0.04, 0.04, 0.05, 12]} />
+        </mesh>
+        <mesh
+          name="Crucible_Wheel_Grip"
+          position={[0, 0.2, -0.07]}
+          rotation-x={Math.PI / 2}
+          material={m.iron}
+        >
+          <cylinderGeometry args={[0.016, 0.016, 0.12, 8]} />
         </mesh>
         {SPOKES.map((a) => (
           <mesh
@@ -87,6 +108,21 @@ export function Crucible() {
         <mesh name="Crucible" castShadow receiveShadow material={m.iron}>
           <latheGeometry args={[POT_PROFILE, 40]} />
         </mesh>
+        <mesh position-y={BAND_Y} rotation-x={Math.PI / 2} castShadow material={m.iron}>
+          <torusGeometry args={[bandRadius, 0.016, 6, 40]} />
+        </mesh>
+        {[-1, 1].map((side) => (
+          <mesh
+            key={side}
+            name="Crucible_Trunnion"
+            position-z={side * 0.31}
+            rotation-x={Math.PI / 2}
+            castShadow
+            material={m.iron}
+          >
+            <cylinderGeometry args={[0.07, 0.08, 0.06, 16]} />
+          </mesh>
+        ))}
         <mesh
           ref={melt}
           name="Crucible_Melt"

@@ -1,6 +1,6 @@
 'use client'
 
-import { castsAbi, isOpen, type MouldId, moulds, shortAddress } from '@foundry/chain'
+import { castsAbi, isOpen, type Mould, type MouldId, moulds, shortAddress } from '@foundry/chain'
 import { useEffect, useState } from 'react'
 import {
   type Connector,
@@ -11,6 +11,7 @@ import {
   useSwitchChain,
 } from 'wagmi'
 import type { CastState, FailReason } from '@/cast/machine'
+import { BUILT } from '@/cast/moulds'
 import { useCast } from '@/cast/useCast'
 import { castsDeployment, explorerTx, targetChain } from '@/web3/config'
 import styles from './cast-panel.module.css'
@@ -169,7 +170,8 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
   }
 
   const [mask, price] = settings ?? []
-  const open = moulds.filter((m) => mask !== undefined && isOpen(mask, m.id))
+  const ready = (m: Mould) => mask !== undefined && isOpen(mask, m.id) && BUILT.has(m.key)
+  const open = moulds.filter(ready)
   const selected = choice ?? open[0]?.id ?? null
   const already = selected !== null && cast?.[selected] === true
 
@@ -178,7 +180,7 @@ function Connected({ address: contract }: { address: `0x${string}` }) {
       <fieldset className={styles.moulds} disabled={busy}>
         <legend className={styles.legend}>Mould</legend>
         {moulds.map((m) => {
-          const available = mask !== undefined && isOpen(mask, m.id)
+          const available = ready(m)
           return (
             <label key={m.id} className={styles.mould} data-closed={!available || undefined}>
               <input

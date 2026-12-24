@@ -1,11 +1,12 @@
-import { shortAddress } from '@foundry/chain'
+import { type MouldId, shortAddress } from '@foundry/chain'
 import { Html } from '@react-three/drei'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { COIN, slotOf, slots } from '@/shelf/slots'
+import { COIN } from '@/shelf/slots'
 import { type ShelfCast, useShelf } from '@/shelf/store'
 import styles from './scene.module.css'
-import { CoinBody, type CoinKit, useCoinKit } from './ShelfCoin'
+import { shelfPose } from './pieces'
+import { PieceBody, type PieceKit, usePieceKit } from './ShelfCoin'
 
 // Rapier is a large download, so it is only fetched once a coin actually has to move.
 const ShelfMotion = lazy(() => import('./ShelfMotion'))
@@ -17,7 +18,7 @@ interface ShelfCoinsProps {
 export function ShelfCoins({ onOpen }: ShelfCoinsProps) {
   const casts = useShelf((s) => s.casts)
   const motions = useShelf((s) => s.motions)
-  const kit = useCoinKit()
+  const kit = usePieceKit()
   const [hovered, setHovered] = useState<bigint | null>(null)
   const gl = useThree((s) => s.gl)
 
@@ -63,14 +64,14 @@ export function ShelfCoins({ onOpen }: ShelfCoinsProps) {
 
 interface ShelvedCoinProps {
   cast: ShelfCast
-  kit: CoinKit
+  kit: PieceKit
   hovered: boolean
   onHover: (tokenId: bigint | null) => void
   onOpen?: (tokenId: bigint) => void
 }
 
 function ShelvedCoin({ cast, kit, hovered, onHover, onOpen }: ShelvedCoinProps) {
-  const pose = slots[slotOf(cast.tokenId)]!
+  const pose = shelfPose(cast.tokenId, cast.mould as MouldId)
   const stop = (event: ThreeEvent<PointerEvent | MouseEvent>) => event.stopPropagation()
 
   return (
@@ -91,7 +92,7 @@ function ShelvedCoin({ cast, kit, hovered, onHover, onOpen }: ShelvedCoinProps) 
           onOpen?.(cast.tokenId)
         }}
       >
-        <CoinBody cast={cast} kit={kit} />
+        <PieceBody cast={cast} kit={kit} />
       </group>
       {hovered && (
         <Html center position-y={COIN.radius + 0.1} className={styles.tag} zIndexRange={[5, 0]}>

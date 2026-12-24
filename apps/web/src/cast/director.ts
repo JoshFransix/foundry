@@ -1,6 +1,6 @@
 import { val } from '@theatre/core'
 import { Vector3 } from 'three'
-import { slotOf, slots } from '@/shelf/slots'
+import { shelfPose } from '@/scene/pieces'
 import { useShelf } from '@/shelf/store'
 import { play as cue } from '@/sound/sound'
 import {
@@ -100,7 +100,7 @@ export function startDirector(): () => void {
       })
     } else if (state.status === 'confirmed') {
       const { tokenId, mould, hash } = state
-      const slot = slots[slotOf(tokenId)]!
+      const slot = shelfPose(tokenId, mould)
       rig.landing = new Vector3(slot.x, slot.y, slot.z).sub(shelveEnd())
       useShelf.getState().hold(tokenId)
 

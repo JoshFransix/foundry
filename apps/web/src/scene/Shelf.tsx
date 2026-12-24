@@ -1,4 +1,5 @@
 import { BOARD, DEPTH, LIP, RAIL, shelves } from '@/shelf/slots'
+import { type Point, Studs } from './details'
 import { ROOM, SHELF } from './layout'
 import { useMaterials } from './materials'
 
@@ -6,22 +7,25 @@ const HEIGHT = 3.05
 const POST = 0.05
 const LAMP = { y: 3.75, forward: 0.75 } as const
 
+const length = SHELF.to - SHELF.from
+const centre = (SHELF.from + SHELF.to) / 2
+const back = -(DEPTH - POST) / 2
+const front = (DEPTH - POST) / 2
+// Front posts only at the ends, so none of them stands in front of a coin.
+const posts: [number, number][] = [
+  [-length / 2, back],
+  [-length / 2, front],
+  [-length / 6, back],
+  [length / 6, back],
+  [length / 2, back],
+  [length / 2, front],
+]
+const bolts: Point[] = shelves.flatMap(({ top }) =>
+  posts.map(([x, z]): Point => [x, top - BOARD / 2, z + Math.sign(z) * 0.022]),
+)
+
 export function Shelf() {
   const m = useMaterials()
-  const length = SHELF.to - SHELF.from
-  const centre = (SHELF.from + SHELF.to) / 2
-  const back = -(DEPTH - POST) / 2
-  const front = (DEPTH - POST) / 2
-  // Front posts only at the ends, so none of them stands in front of a coin.
-  const posts: [number, number][] = [
-    [-length / 2, back],
-    [-length / 2, front],
-    [-length / 6, back],
-    [length / 6, back],
-    [length / 2, back],
-    [length / 2, front],
-  ]
-
   return (
     <group name="Shelf" position={[centre, 0, SHELF.z]}>
       {shelves.map(({ top, rail, lip }) => (
@@ -68,6 +72,12 @@ export function Shelf() {
           <boxGeometry args={[POST, HEIGHT, 0.04]} />
         </mesh>
       ))}
+      {posts.map(([x, z]) => (
+        <mesh key={`f${x}:${z}`} position={[x, 0.012, z]} receiveShadow material={m.iron}>
+          <boxGeometry args={[POST + 0.05, 0.024, 0.09]} />
+        </mesh>
+      ))}
+      <Studs points={bolts} material={m.iron} kind="bolt" size={0.012} facing="z" />
     </group>
   )
 }

@@ -57,3 +57,12 @@ export const slots: Pose[] = ROWS.flatMap((count, row) => {
 export function slotOf(tokenId: bigint): number {
   return Number((tokenId - 1n) % BigInt(CAPACITY))
 }
+
+/**
+ * The slot pose for a piece that stands `reach` metres from its centre to the end it rests on. Slots
+ * are laid out for the coin; a shorter piece drops and slides back so it still meets board and rail.
+ */
+export function poseFor(slot: Pose, reach: number): Pose {
+  const d = reach - COIN.radius
+  return { ...slot, y: slot.y + d * cosL, z: slot.z - d * sinL }
+}
